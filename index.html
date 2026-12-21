@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAMOSAD burger by chef | אבן גבירול 67, תל אביב</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/@fontsource/anka-clm@5/index.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-parchment: #EFE6D2;
+      --bg-card: #F7F1E3;
+      --border-soft: #D9CBB2;
+      --text-espresso: #2B2623;
+      --text-muted: #5C534C;
+      --accent-orange: #C25E2A;
+      --accent-mustard: #D99B26;
+      --shadow-soft: 0 12px 30px rgba(43, 38, 35, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-parchment);
+      color: var(--text-espresso);
+      font-family: 'Anka CLM', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Accessibility Modes */
+    body.acc-high-contrast {
+      background-color: #000 !important;
+      color: #FFD600 !important;
+    }
+    body.acc-high-contrast header,
+    body.acc-high-contrast section,
+    body.acc-high-contrast footer,
+    body.acc-high-contrast .modal-box,
+    body.acc-high-contrast .chef-card,
+    body.acc-high-contrast .acc-panel {
+      background-color: #111 !important;
+      color: #FFD600 !important;
+      border-color: #FFD600 !important;
+    }
+    body.acc-highlight-links a,
+    body.acc-highlight-links button {
+      outline: 2px solid var(--accent-mustard) !important;
+      text-decoration: underline !important;
+    }
+    body.acc-readable-font,
+    body.acc-readable-font * {
+      font-family: Arial, Helvetica, sans-serif !important;
+    }
+    body.acc-pause-anim *,
+    body.acc-pause-anim *::before,
+    body.acc-pause-anim *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(239, 230, 210, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px 20px;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: nowrap;
+    }
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-espresso);
+      min-width: 0;
+    }
+    .brand-name {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: 1px;
+      color: var(--accent-orange);
+      white-space: nowrap;
+    }
+    .brand-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border-soft);
+      flex-shrink: 0;
+    }
+    .brand-address {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-acc-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      color: var(--text-espresso);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: 'Anka CLM', sans-serif;
+    }
+    .btn-acc-top:hover {
+      border-color: var(--accent-orange);
+      color: var(--accent-orange);
+    }
+
+    /* Accessibility Panel */
+    .acc-panel {
+      display: none;
+      position: fixed;
+      top: 64px;
+      left: 16px;
+      z-index: 1200;
+      width: 280px;
+      background: var(--bg-card);
+      border: 2px solid var(--accent-orange);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+    .acc-panel.open { display: block; }
+    .acc-panel h3 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      color: var(--accent-orange);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .acc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .acc-btn {
+      background: var(--bg-parchment);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-espresso);
+      cursor: pointer;
+      text-align: center;
+      font-family: 'Anka CLM', sans-serif;
+    }
+    .acc-btn:hover { background: var(--accent-mustard); color: #2B2623; }
+    .acc-btn-full { grid-column: span 2; }
+    .acc-statement-link {
+      display: block;
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--accent-orange);
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      width: 100%;
+      font-family: 'Anka CLM', sans-serif;
+    }
+
+    /* Hero */
