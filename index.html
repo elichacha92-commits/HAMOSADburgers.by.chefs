@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCTYPE html!>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -6,9 +6,9 @@
   <title>HAMOSAD burger by chef | אבן גבירול 67, תל אביב</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/@fontsource/anka-clm@5/index.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Oswald:wght@500;600;700&family=Heebo:wght@400;700;800&display=swap" rel="stylesheet" />
   <style>
+    @import url('https://cdn.jsdelivr.net/npm/@fontsource/anka-clm@5/400.css');
     :root {
       --bg-parchment: #EFE6D2;
       --bg-card: #F7F1E3;
@@ -19,563 +19,105 @@
       --accent-mustard: #D99B26;
       --shadow-soft: 0 12px 30px rgba(43, 38, 35, 0.12);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-    }
-
+    html { scroll-behavior: smooth; font-size: 16px; }
     body {
       background-color: var(--bg-parchment);
       color: var(--text-espresso);
-      font-family: 'Anka CLM', sans-serif;
+      font-family: 'Anka CLM', 'Heebo', sans-serif;
       line-height: 1.6;
       overflow-x: hidden;
     }
+    body.acc-high-contrast { background: #000 !important; color: #FFD600 !important; }
+    body.acc-high-contrast header, body.acc-high-contrast section, body.acc-high-contrast footer,
+    body.acc-high-contrast .modal-box, body.acc-high-contrast .chef-card, body.acc-high-contrast .acc-panel {
+      background: #111 !important; color: #FFD600 !important; border-color: #FFD600 !important;
+    }
+    body.acc-highlight-links a, body.acc-highlight-links button { outline: 2px solid var(--accent-mustard) !important; text-decoration: underline !important; }
+    body.acc-readable-font, body.acc-readable-font * { font-family: Arial, Helvetica, sans-serif !important; }
+    body.acc-pause-anim *, body.acc-pause-anim *::before, body.acc-pause-anim *::after { animation: none !important; transition: none !important; }
 
-    /* Accessibility Modes */
-    body.acc-high-contrast {
-      background-color: #000 !important;
-      color: #FFD600 !important;
-    }
-    body.acc-high-contrast header,
-    body.acc-high-contrast section,
-    body.acc-high-contrast footer,
-    body.acc-high-contrast .modal-box,
-    body.acc-high-contrast .chef-card,
-    body.acc-high-contrast .acc-panel {
-      background-color: #111 !important;
-      color: #FFD600 !important;
-      border-color: #FFD600 !important;
-    }
-    body.acc-highlight-links a,
-    body.acc-highlight-links button {
-      outline: 2px solid var(--accent-mustard) !important;
-      text-decoration: underline !important;
-    }
-    body.acc-readable-font,
-    body.acc-readable-font * {
-      font-family: Arial, Helvetica, sans-serif !important;
-    }
-    body.acc-pause-anim *,
-    body.acc-pause-anim *::before,
-    body.acc-pause-anim *::after {
-      animation: none !important;
-      transition: none !important;
-    }
+    header { position: sticky; top: 0; z-index: 900; background: rgba(239, 230, 210, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border-soft); padding: 10px 20px; }
+    .header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand-bar { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-espresso); min-width: 0; }
+    .brand-name { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.35rem; letter-spacing: 1px; color: var(--accent-orange); white-space: nowrap; }
+    .brand-divider { width: 1px; height: 18px; background: var(--border-soft); flex-shrink: 0; }
+    .brand-address { font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .btn-acc-top { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-card); color: var(--text-espresso); border: 1px solid var(--border-soft); border-radius: 999px; padding: 6px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: inherit; }
 
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 900;
-      background: rgba(239, 230, 210, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-soft);
-      padding: 10px 20px;
-    }
-    .header-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: nowrap;
-    }
-    .brand-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text-espresso);
-      min-width: 0;
-    }
-    .brand-name {
-      font-family: 'Oswald', sans-serif;
-      font-weight: 700;
-      font-size: 1.35rem;
-      letter-spacing: 1px;
-      color: var(--accent-orange);
-      white-space: nowrap;
-    }
-    .brand-divider {
-      width: 1px;
-      height: 18px;
-      background: var(--border-soft);
-      flex-shrink: 0;
-    }
-    .brand-address {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .btn-acc-top {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-card);
-      color: var(--text-espresso);
-      border: 1px solid var(--border-soft);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-family: 'Anka CLM', sans-serif;
-    }
-    .btn-acc-top:hover {
-      border-color: var(--accent-orange);
-      color: var(--accent-orange);
-    }
-
-    /* Accessibility Panel */
-    .acc-panel {
-      display: none;
-      position: fixed;
-      top: 64px;
-      left: 16px;
-      z-index: 1200;
-      width: 280px;
-      background: var(--bg-card);
-      border: 2px solid var(--accent-orange);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: var(--shadow-soft);
-    }
+    .acc-panel { display: none; position: fixed; top: 64px; left: 16px; z-index: 1200; width: 280px; background: var(--bg-card); border: 2px solid var(--accent-orange); border-radius: 16px; padding: 18px; box-shadow: var(--shadow-soft); }
     .acc-panel.open { display: block; }
-    .acc-panel h3 {
-      font-size: 1rem;
-      margin-bottom: 12px;
-      color: var(--accent-orange);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .acc-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .acc-btn {
-      background: var(--bg-parchment);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-espresso);
-      cursor: pointer;
-      text-align: center;
-      font-family: 'Anka CLM', sans-serif;
-    }
-    .acc-btn:hover { background: var(--accent-mustard); color: #2B2623; }
+    .acc-panel h3 { font-size: 1rem; margin-bottom: 12px; color: var(--accent-orange); display: flex; justify-content: space-between; align-items: center; }
+    .acc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .acc-btn { background: var(--bg-parchment); border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px; font-size: 0.82rem; font-weight: 600; color: var(--text-espresso); cursor: pointer; font-family: inherit; }
     .acc-btn-full { grid-column: span 2; }
-    .acc-statement-link {
-      display: block;
-      margin-top: 10px;
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--accent-orange);
-      text-decoration: underline;
-      cursor: pointer;
-      background: none;
-      border: none;
-      width: 100%;
-      font-family: 'Anka CLM', sans-serif;
-    }
+    .acc-statement-link { display: block; margin-top: 10px; text-align: center; font-size: 0.8rem; color: var(--accent-orange); text-decoration: underline; cursor: pointer; background: none; border: none; width: 100%; font-family: inherit; }
 
-    /* Hero */
-    .hero {
-      position: relative;
-      min-height: 78vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      overflow: hidden;
-      background: #1d1917;
-      padding: 40px 20px;
-    }
-    .hero-slides {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-    }
-    .hero-slide {
-      position: absolute;
-      inset: 0;
-      background-size: cover;
-      background-position: center;
-      opacity: 0;
-      transition: opacity 1.2s ease-in-out;
-      filter: brightness(0.45);
-    }
+    .hero { position: relative; min-height: 78vh; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; background: #1d1917; padding: 40px 20px; }
+    .hero-slides { position: absolute; inset: 0; z-index: 0; }
+    .hero-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.2s ease-in-out; filter: brightness(0.45); }
     .hero-slide.active { opacity: 1; }
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 780px;
-      color: #F7F1E3;
-    }
-    .hero-logo {
-      font-family: 'Oswald', sans-serif;
-      font-size: clamp(3.6rem, 11vw, 7rem);
-      font-weight: 700;
-      letter-spacing: 3px;
-      line-height: 1;
-      color: var(--accent-orange);
-      direction: ltr;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      position: relative;
-      user-select: none;
-    }
-    #biteO {
-      display: inline-block;
-      color: var(--accent-orange);
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.1s;
-      will-change: clip-path, transform;
-    }
-    .crumb-particle {
-      position: fixed;
-      width: 7px;
-      height: 7px;
-      background: var(--accent-mustard);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 2000;
-      animation: crumbFly 0.7s ease-out forwards;
-    }
-    @keyframes crumbFly {
-      0% { transform: translate(0, 0) scale(1); opacity: 1; }
-      100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
-    }
-    .hero-sub {
-      font-family: 'Amatic SC', cursive;
-      font-size: clamp(1.9rem, 4vw, 2.8rem);
-      color: var(--accent-mustard);
-      letter-spacing: 2px;
-      margin-top: 4px;
-    }
-    .hero-tagline {
-      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
-      margin: 18px auto 28px;
-      max-width: 560px;
-      color: #EFE6D2;
-    }
-    .cta-row {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .btn-primary {
-      background: var(--accent-mustard);
-      color: var(--text-espresso);
-      border: none;
-      border-radius: 999px;
-      padding: 14px 30px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(217, 155, 38, 0.35);
-      transition: transform 0.2s ease, background 0.2s ease;
-      font-family: 'Anka CLM', sans-serif;
-    }
-    .btn-primary:hover { transform: translateY(-2px); background: #e3a734; }
-    .btn-secondary {
-      background: transparent;
-      color: #F7F1E3;
-      border: 2px solid #F7F1E3;
-      border-radius: 999px;
-      padding: 12px 26px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-family: 'Anka CLM', sans-serif;
-    }
-    .btn-secondary:hover { background: rgba(247, 241, 227, 0.15); }
+    .hero-content { position: relative; z-index: 2; max-width: 780px; color: #F7F1E3; }
+    .hero-logo { font-family: 'Oswald', sans-serif; font-size: clamp(3.6rem, 11vw, 7rem); font-weight: 700; letter-spacing: 3px; line-height: 1; color: var(--accent-orange); direction: ltr; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; }
+    #biteO { display: inline-block; color: var(--accent-orange); transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.1s; will-change: clip-path, transform; }
+    .crumb-particle { position: fixed; width: 7px; height: 7px; background: var(--accent-mustard); border-radius: 50%; pointer-events: none; z-index: 2000; animation: crumbFly 0.7s ease-out forwards; }
+    @keyframes crumbFly { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; } }
+    .hero-sub { font-family: 'Amatic SC', cursive; font-size: clamp(1.9rem, 4vw, 2.8rem); color: var(--accent-mustard); letter-spacing: 2px; margin-top: 4px; }
+    .hero-tagline { font-size: clamp(1.05rem, 2.2vw, 1.3rem); margin: 18px auto 28px; max-width: 560px; color: #EFE6D2; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: var(--accent-mustard); color: var(--text-espresso); border: none; border-radius: 999px; padding: 14px 30px; font-size: 1.05rem; font-weight: 800; cursor: pointer; font-family: inherit; }
+    .btn-secondary { background: transparent; color: #F7F1E3; border: 2px solid #F7F1E3; border-radius: 999px; padding: 12px 26px; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: inherit; }
 
-    /* Sections */
-    section {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 64px 20px;
-    }
-    .section-title {
-      font-family: 'Oswald', 'Anka CLM', sans-serif;
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      color: var(--accent-orange);
-      text-align: center;
-      margin-bottom: 14px;
-    }
-    .section-lead {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 38px;
-      color: var(--text-muted);
-      font-size: 1.08rem;
-    }
+    section { max-width: 1120px; margin: 0 auto; padding: 64px 20px; }
+    .section-title { font-family: 'Oswald', 'Anka CLM', 'Heebo', sans-serif; font-size: clamp(2rem, 4vw, 2.8rem); color: var(--accent-orange); text-align: center; margin-bottom: 14px; }
+    .section-lead { text-align: center; max-width: 680px; margin: 0 auto 38px; color: var(--text-muted); font-size: 1.08rem; }
+    .chefs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .chef-card { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 16px; padding: 22px; box-shadow: var(--shadow-soft); }
+    .chef-card h3 { font-size: 1.25rem; color: var(--accent-orange); margin-bottom: 6px; }
+    .chef-card p { color: var(--text-muted); font-size: 0.95rem; }
 
-    /* Chefs Grid */
-    .chefs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-    .chef-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: var(--shadow-soft);
-      transition: transform 0.2s ease;
-    }
-    .chef-card:hover { transform: translateY(-4px); }
-    .chef-card h3 {
-      font-size: 1.25rem;
-      color: var(--accent-orange);
-      margin-bottom: 6px;
-    }
-    .chef-card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    /* Footer */
-    footer {
-      background: #2B2623;
-      color: #EFE6D2;
-      text-align: center;
-      padding: 36px 20px;
-      border-top: 4px solid var(--accent-mustard);
-    }
-    footer .footer-brand {
-      font-family: 'Oswald', sans-serif;
-      font-size: 1.8rem;
-      color: var(--accent-mustard);
-      letter-spacing: 2px;
-    }
+    footer { background: #2B2623; color: #EFE6D2; text-align: center; padding: 36px 20px; border-top: 4px solid var(--accent-mustard); }
+    footer .footer-brand { font-family: 'Oswald', sans-serif; font-size: 1.8rem; color: var(--accent-mustard); letter-spacing: 2px; }
     footer p { margin-top: 6px; font-size: 0.95rem; opacity: 0.9; }
 
-    /* FABs */
-    .fab-menu {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 950;
-      background: var(--accent-orange);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 13px 22px;
-      font-weight: 800;
-      font-size: 0.95rem;
-      cursor: pointer;
-      box-shadow: 0 8px 22px rgba(194, 94, 42, 0.45);
-      font-family: 'Anka CLM', sans-serif;
-    }
-    .fab-lang {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      z-index: 950;
-      background: var(--bg-card);
-      color: var(--text-espresso);
-      border: 2px solid var(--border-soft);
-      border-radius: 999px;
-      padding: 10px 16px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      box-shadow: var(--shadow-soft);
-      font-family: 'Anka CLM', sans-serif;
-    }
-    .lang-menu {
-      display: none;
-      position: fixed;
-      bottom: 70px;
-      left: 20px;
-      z-index: 951;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: var(--shadow-soft);
-    }
+    .fab-menu { position: fixed; bottom: 20px; right: 20px; z-index: 950; background: var(--accent-orange); color: #fff; border: none; border-radius: 999px; padding: 13px 22px; font-weight: 800; font-size: 0.95rem; cursor: pointer; box-shadow: 0 8px 22px rgba(194, 94, 42, 0.45); font-family: inherit; }
+    .fab-lang { position: fixed; bottom: 20px; left: 20px; z-index: 950; background: var(--bg-card); color: var(--text-espresso); border: 2px solid var(--border-soft); border-radius: 999px; padding: 10px 16px; font-weight: 700; font-size: 0.9rem; cursor: pointer; font-family: inherit; }
+    .lang-menu { display: none; position: fixed; bottom: 70px; left: 20px; z-index: 951; background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-soft); }
     .lang-menu.open { display: block; }
-    .lang-menu button {
-      display: block;
-      width: 100%;
-      padding: 10px 18px;
-      border: none;
-      background: transparent;
-      text-align: start;
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--text-espresso);
-      font-family: 'Anka CLM', sans-serif;
-    }
-    .lang-menu button:hover { background: var(--bg-parchment); }
+    .lang-menu button { display: block; width: 100%; padding: 10px 18px; border: none; background: transparent; text-align: start; cursor: pointer; font-weight: 600; color: var(--text-espresso); font-family: inherit; }
 
-    /* Modals */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 1500;
-      background: rgba(29, 25, 23, 0.72);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
+    .modal-overlay { display: none; position: fixed; inset: 0; z-index: 1500; background: rgba(29, 25, 23, 0.72); align-items: center; justify-content: center; padding: 16px; }
     .modal-overlay.open { display: flex; }
-    .modal-box {
-      background: var(--bg-card);
-      color: var(--text-espresso);
-      border: 2px solid var(--border-soft);
-      border-radius: 20px;
-      max-width: 560px;
-      width: 100%;
-      max-height: 86vh;
-      overflow-y: auto;
-      padding: 26px;
-      position: relative;
-      box-shadow: var(--shadow-soft);
-    }
-    .modal-close {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      background: var(--bg-parchment);
-      border: 1px solid var(--border-soft);
-      border-radius: 50%;
-      width: 34px;
-      height: 34px;
-      font-size: 1.1rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .modal-box h2 {
-      font-family: 'Oswald', 'Anka CLM', sans-serif;
-      color: var(--accent-orange);
-      margin-bottom: 16px;
-      font-size: 1.7rem;
-    }
-    .delivery-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .delivery-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      border-radius: 14px;
-      border: 2px solid var(--border-soft);
-      background: #fff;
-      color: var(--text-espresso);
-      font-weight: 800;
-      text-decoration: none;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .delivery-btn:hover { transform: translateY(-2px); border-color: var(--accent-mustard); }
-    .menu-item {
-      border-bottom: 1px dashed var(--border-soft);
-      padding: 12px 0;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    .modal-box { background: var(--bg-card); color: var(--text-espresso); border: 2px solid var(--border-soft); border-radius: 20px; max-width: 560px; width: 100%; max-height: 86vh; overflow-y: auto; padding: 26px; position: relative; box-shadow: var(--shadow-soft); }
+    .modal-close { position: absolute; top: 14px; left: 14px; background: var(--bg-parchment); border: 1px solid var(--border-soft); border-radius: 50%; width: 34px; height: 34px; font-size: 1.1rem; font-weight: bold; cursor: pointer; }
+    .modal-box h2 { font-family: 'Oswald', 'Anka CLM', 'Heebo', sans-serif; color: var(--accent-orange); margin-bottom: 16px; font-size: 1.7rem; }
+    .delivery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .delivery-btn { display: flex; align-items: center; justify-content: center; padding: 16px; border-radius: 14px; border: 2px solid var(--border-soft); background: #fff; color: var(--text-espresso); font-weight: 800; text-decoration: none; }
+    .menu-item { border-bottom: 1px dashed var(--border-soft); padding: 12px 0; display: flex; justify-content: space-between; gap: 12px; }
     .menu-item:last-child { border-bottom: none; }
-    .menu-item h4 { color: var(--text-espresso); font-size: 1.05rem; }
-    .menu-item p { color: var(--text-muted); font-size: 0.88rem; }
     .menu-price { font-weight: 800; color: var(--accent-orange); white-space: nowrap; }
 
-    /* Ligne Claire Character Stage */
-    .char-actor {
-      position: fixed;
-      z-index: 850;
-      pointer-events: none;
-      display: none;
-    }
-    .char-actor img {
-      display: block;
-      width: 100%;
-      height: auto;
-      filter: drop-shadow(0 8px 16px rgba(43, 38, 35, 0.22));
-    }
-    #charChef {
-      bottom: 0;
-      right: -240px;
-      width: 160px;
-      transition: right 1.1s ease-out;
-    }
+    .char-actor { position: fixed; z-index: 850; pointer-events: none; display: none; }
+    .char-actor img { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 16px rgba(43, 38, 35, 0.22)); }
+    #charChef { bottom: 0; right: -240px; width: 160px; transition: right 1.1s ease-out; }
     #charChef.show { right: 20px; }
-
-    #charTeen {
-      bottom: 0;
-      left: -240px;
-      width: 155px;
-      transition: left 1.1s ease-out, transform 0.4s ease;
-    }
+    #charTeen { bottom: 0; left: -240px; width: 155px; transition: left 1.1s ease-out, transform 0.4s ease; }
     #charTeen.show { left: 24px; }
     #charTeen.flip { transform: scaleX(-1); }
-
-    #charWorker {
-      top: -360px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 190px;
-      pointer-events: auto;
-      text-align: center;
-      transition: top 0.2s linear;
-    }
-    .worker-rope {
-      width: 3px;
-      height: 160px;
-      background: repeating-linear-gradient(180deg, #5C4328 0 6px, #8C6A42 6px 12px);
-      margin: -160px auto 0;
-    }
-    .worker-link {
-      display: inline-block;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.2s ease;
-    }
-    .worker-link:hover { transform: scale(1.04); }
+    #charWorker { top: -360px; left: 50%; transform: translateX(-50%); width: 190px; pointer-events: auto; text-align: center; transition: top 0.2s linear; }
+    .worker-rope { width: 3px; height: 160px; background: repeating-linear-gradient(180deg, #5C4328 0 6px, #8C6A42 6px 12px); margin: -160px auto 0; }
+    .worker-link { display: inline-block; cursor: pointer; text-decoration: none; }
 
     @media (max-width: 600px) {
       .brand-address, .brand-divider { display: none; }
-      #charChef { width: 120px; }
-      #charTeen { width: 115px; }
-      #charWorker { width: 150px; }
+      #charChef { width: 120px; } #charTeen { width: 115px; } #charWorker { width: 150px; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Header -->
   <header>
     <div class="header-inner">
       <a href="#top" class="brand-bar">
-        <!-- Minimalist Mustard-Yellow Outline Burger SVG (3 sesame dots) -->
         <svg width="34" height="30" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M10 26C10 13.5 19.8 6 32 6C44.2 6 54 13.5 54 26" stroke="#D99B26" stroke-width="3.2" stroke-linecap="round"/>
           <line x1="8" y1="26" x2="56" y2="26" stroke="#D99B26" stroke-width="3.2" stroke-linecap="round"/>
@@ -589,22 +131,14 @@
         <span class="brand-divider"></span>
         <span class="brand-address" data-i18n="addr">אבן גבירול 67, תל אביב</span>
       </a>
-
-      <div class="header-actions">
-        <button class="btn-acc-top" id="btnAccToggle" type="button" aria-label="תפריט נגישות">
-          <span>♿</span>
-          <span data-i18n="accBtn">נגישות</span>
-        </button>
-      </div>
+      <button class="btn-acc-top" id="btnAccToggle" type="button" aria-label="תפריט נגישות">
+        <span>♿</span><span data-i18n="accBtn">נגישות</span>
+      </button>
     </div>
   </header>
 
-  <!-- Accessibility Panel (Israeli Standard 5568) -->
   <div class="acc-panel" id="accPanel" role="dialog" aria-label="הגדרות נגישות">
-    <h3>
-      <span>תפריט נגישות</span>
-      <button type="button" id="btnAccClose" style="background:none;border:none;font-size:1.1rem;cursor:pointer;">✕</button>
-    </h3>
+    <h3><span>תפריט נגישות</span><button type="button" id="btnAccClose" style="background:none;border:none;font-size:1.1rem;cursor:pointer;">✕</button></h3>
     <div class="acc-grid">
       <button class="acc-btn" type="button" onclick="changeFontSize(1)">הגדל טקסט +</button>
       <button class="acc-btn" type="button" onclick="changeFontSize(-1)">הקטן טקסט -</button>
@@ -617,22 +151,16 @@
     <button class="acc-statement-link" type="button" onclick="openModal('accStatementModal')">הצהרת נגישות (ת״י 5568)</button>
   </div>
 
-  <!-- Hero Section -->
   <main id="top" class="hero">
     <div class="hero-slides" aria-hidden="true">
       <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1600&q=80');"></div>
       <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1600&q=80');"></div>
       <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1600&q=80');"></div>
     </div>
-
     <div class="hero-content">
-      <h1 class="hero-logo" onclick="runBites()" title="לחץ להפעלת האנימציה שוב">
-        HAM<span id="biteO">O</span>SAD
-      </h1>
+      <h1 class="hero-logo" onclick="runBites()" title="לחץ להפעלת האנימציה שוב">HAM<span id="biteO">O</span>SAD</h1>
       <div class="hero-sub">burger by chef</div>
-      <p class="hero-tagline" data-i18n="heroTagline">
-        בשר מובחר, לחמניית בריוש טרייה ורטבי שף שמיוצרים כל בוקר במקום — חוויית המבורגר קלאסית בלב תל אביב.
-      </p>
+      <p class="hero-tagline" data-i18n="heroTagline">בשר מובחר, לחמניית בריוש טרייה ורטבי שף שמיוצרים כל בוקר במקום — חוויית המבורגר קלאסית בלב תל אביב.</p>
       <div class="cta-row">
         <button class="btn-primary" type="button" onclick="openModal('deliveryModal')" data-i18n="orderBtn">להזמנת משלוחים</button>
         <button class="btn-secondary" type="button" onclick="openModal('menuModal')" data-i18n="menuBtn">לצפייה בתפריט</button>
@@ -640,15 +168,11 @@
     </div>
   </main>
 
-  <!-- Story -->
   <section id="story">
     <h2 class="section-title" data-i18n="storyTitle">הסיפור שלנו</h2>
-    <p class="section-lead" data-i18n="storyText">
-      המוסד נולד מאהבה פשוטה להמבורגר אמיתי, כזה שלא מתפשר על איכות הבשר, על הטריות של הלחמנייה או על הקראנץ׳ של הצ׳יפס. אנחנו מאמינים בדיוק, בחום ובחוויית שירות שמרגישה כמו בית.
-    </p>
+    <p class="section-lead" data-i18n="storyText">המוסד נולד מאהבה פשוטה להמבורגר אמיתי, כזה שלא מתפשר על איכות הבשר, על הטריות של הלחמנייה או על הקראנץ׳ של הצ׳יפס. אנחנו מאמינים בדיוק, בחום ובחוויית שירות שמרגישה כמו בית.</p>
   </section>
 
-  <!-- 6 Chefs Grid -->
   <section id="chefs">
     <h2 class="section-title" data-i18n="chefsTitle">המיוחדים של השף</h2>
     <p class="section-lead" data-i18n="chefsLead">שישה המבורגרי חתימה שנבנו בקפידה במטבח של המוסד.</p>
@@ -662,14 +186,12 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer>
     <div class="footer-brand">HAMOSAD</div>
     <p data-i18n="addr">אבן גבירול 67, תל אביב</p>
     <p style="font-size:0.82rem;opacity:0.7;margin-top:10px;">© 2026 HAMOSAD burger by chef</p>
   </footer>
 
-  <!-- Locked FABs -->
   <button class="fab-menu" id="fabMenu" type="button" onclick="openModal('menuModal')" data-i18n="fabMenu">תפריט</button>
   <button class="fab-lang" id="fabLang" type="button" onclick="toggleLangMenu()">🌐 עב</button>
   <div class="lang-menu" id="langMenu">
@@ -679,7 +201,6 @@
     <button type="button" onclick="setLang('ar')">العربية</button>
   </div>
 
-  <!-- Delivery Modal -->
   <div class="modal-overlay" id="deliveryModal" onclick="closeOnOverlay(event, 'deliveryModal')">
     <div class="modal-box">
       <button class="modal-close" type="button" onclick="closeModal('deliveryModal')">✕</button>
@@ -693,7 +214,6 @@
     </div>
   </div>
 
-  <!-- Menu Modal -->
   <div class="modal-overlay" id="menuModal" onclick="closeOnOverlay(event, 'menuModal')">
     <div class="modal-box">
       <button class="modal-close" type="button" onclick="closeModal('menuModal')">✕</button>
@@ -706,25 +226,16 @@
     </div>
   </div>
 
-  <!-- Accessibility Statement Modal -->
   <div class="modal-overlay" id="accStatementModal" onclick="closeOnOverlay(event, 'accStatementModal')">
     <div class="modal-box">
       <button class="modal-close" type="button" onclick="closeModal('accStatementModal')">✕</button>
       <h2>הצהרת נגישות</h2>
-      <p>אתר זה הונגש בהתאם לתקן הישראלי ת״י 5568 ברמה AA. ניתן לשנות גודל טקסט, ניגודיות, גופן קריא, הדגשת קישורים ועצירת אנימציות דרך כפתור הנגישות בראש העמוד.</p>
-      <p style="margin-top:12px;">לפניות בנושא נגישות: אבן גבירול 67, תל אביב.</p>
+      <p>אתר זה הונגש בהתאם לתקן הישראלי ת״י 5568 ברמה AA. לפניות בנושא נגישות: אבן גבירול 67, תל אביב.</p>
     </div>
   </div>
 
-  <!-- Ligne Claire Character Actors -->
-  <div id="charChef" class="char-actor">
-    <img src="assets/chars/chef.png" alt="השף עם הקפה" onerror="this.parentElement.style.display='none';" />
-  </div>
-
-  <div id="charTeen" class="char-actor">
-    <img src="assets/chars/teen.png" alt="מתבגר אוכל המבורגר" onerror="this.parentElement.style.display='none';" />
-  </div>
-
+  <div id="charChef" class="char-actor"><img src="assets/chars/chef.png" alt="השף עם הקפה" onerror="this.parentElement.style.display='none';" /></div>
+  <div id="charTeen" class="char-actor"><img src="assets/chars/teen.png" alt="מתבגר אוכל המבורגר" onerror="this.parentElement.style.display='none';" /></div>
   <div id="charWorker" class="char-actor">
     <div class="worker-rope"></div>
     <a class="worker-link" href="https://hamosad-2a4323c374.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="לחצו לקבלת 15% הנחה להזמנה ראשונה">
@@ -733,16 +244,10 @@
   </div>
 
   <script>
-    // 1. Hero Slideshow
     const slides = document.querySelectorAll('.hero-slide');
     let slideIdx = 0;
-    setInterval(() => {
-      slides[slideIdx].classList.remove('active');
-      slideIdx = (slideIdx + 1) % slides.length;
-      slides[slideIdx].classList.add('active');
-    }, 4500);
+    setInterval(() => { slides[slideIdx].classList.remove('active'); slideIdx = (slideIdx + 1) % slides.length; slides[slideIdx].classList.add('active'); }, 4500);
 
-    // 2. 8-Bite 'O' Animation (starts after 1600ms delay, runs on every load)
     const bites = [
       'polygon(0% 0%, 62% 0%, 58% 22%, 75% 32%, 100% 25%, 100% 100%, 0% 100%)',
       'polygon(0% 0%, 62% 0%, 58% 22%, 75% 32%, 100% 25%, 100% 100%, 40% 100%, 35% 75%, 15% 72%, 0% 80%)',
@@ -753,156 +258,72 @@
       'polygon(40% 30%, 58% 30%, 56% 65%, 42% 65%)',
       'polygon(50% 50%, 50% 50%, 50% 50%)'
     ];
-
     function spawnCrumbs(el, count = 6) {
-      const rect = el.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
+      const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       for (let i = 0; i < count; i++) {
         const c = document.createElement('span');
-        c.className = 'crumb-particle';
-        c.style.left = cx + 'px';
-        c.style.top = cy + 'px';
+        c.className = 'crumb-particle'; c.style.left = cx + 'px'; c.style.top = cy + 'px';
         c.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
         c.style.setProperty('--dy', (Math.random() * 80 - 20) + 'px');
-        document.body.appendChild(c);
-        setTimeout(() => c.remove(), 750);
+        document.body.appendChild(c); setTimeout(() => c.remove(), 750);
       }
     }
-
     function runBites() {
-      const el = document.getElementById('biteO');
-      if (!el) return;
-      el.style.color = '#C25E2A';
-      el.style.clipPath = 'none';
-      el.style.transform = 'scale(1)';
-
+      const el = document.getElementById('biteO'); if (!el) return;
+      el.style.color = '#C25E2A'; el.style.clipPath = 'none'; el.style.transform = 'scale(1)';
       const delays = [0, 360, 720, 1080, 1440, 1750, 1910, 2070];
-      const baseDelay = 1600;
-
-      bites.forEach((poly, i) => {
-        setTimeout(() => {
-          el.style.clipPath = poly;
-          if (i % 2 === 0) spawnCrumbs(el, 3);
-        }, baseDelay + delays[i]);
-      });
-
-      setTimeout(() => {
-        el.style.clipPath = 'none';
-        el.style.color = '#D99B26';
-        el.style.transform = 'scale(1.22)';
-        spawnCrumbs(el, 8);
-        setTimeout(() => { el.style.transform = 'scale(1)'; }, 220);
-      }, baseDelay + 2350);
+      bites.forEach((p, i) => setTimeout(() => { el.style.clipPath = p; if (i % 2 === 0) spawnCrumbs(el, 3); }, 1600 + delays[i]));
+      setTimeout(() => { el.style.clipPath = 'none'; el.style.color = '#D99B26'; el.style.transform = 'scale(1.22)'; spawnCrumbs(el, 8); setTimeout(() => { el.style.transform = 'scale(1)'; }, 220); }, 3950);
     }
     window.addEventListener('DOMContentLoaded', runBites);
 
-    // 3. Modals
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function closeOnOverlay(e, id) { if (e.target.id === id) closeModal(id); }
 
-    // 4. Accessibility Panel
     const accPanel = document.getElementById('accPanel');
     document.getElementById('btnAccToggle').onclick = () => accPanel.classList.toggle('open');
     document.getElementById('btnAccClose').onclick = () => accPanel.classList.remove('open');
     let fontScale = 16;
-    function changeFontSize(delta) {
-      fontScale = Math.min(22, Math.max(13, fontScale + delta * 1.5));
-      document.documentElement.style.fontSize = fontScale + 'px';
-    }
+    function changeFontSize(d) { fontScale = Math.min(22, Math.max(13, fontScale + d * 1.5)); document.documentElement.style.fontSize = fontScale + 'px'; }
     function toggleAccClass(cls) { document.body.classList.toggle(cls); }
-    function resetAcc() {
-      fontScale = 16;
-      document.documentElement.style.fontSize = '16px';
-      document.body.classList.remove('acc-high-contrast', 'acc-highlight-links', 'acc-readable-font', 'acc-pause-anim');
-    }
+    function resetAcc() { fontScale = 16; document.documentElement.style.fontSize = '16px'; document.body.classList.remove('acc-high-contrast', 'acc-highlight-links', 'acc-readable-font', 'acc-pause-anim'); }
 
-    // 5. 4-Language Switcher
     const i18n = {
       he: { dir: 'rtl', label: '🌐 עב', addr: 'אבן גבירול 67, תל אביב', accBtn: 'נגישות', heroTagline: 'בשר מובחר, לחמניית בריוש טרייה ורטבי שף שמיוצרים כל בוקר במקום — חוויית המבורגר קלאסית בלב תל אביב.', orderBtn: 'להזמנת משלוחים', menuBtn: 'לצפייה בתפריט', storyTitle: 'הסיפור שלנו', storyText: 'המוסד נולד מאהבה פשוטה להמבורגר אמיתי, כזה שלא מתפשר על איכות הבשר, על הטריות של הלחמנייה או על הקראנץ׳ של הצ׳יפס.', chefsTitle: 'המיוחדים של השף', chefsLead: 'שישה המבורגרי חתימה שנבנו בקפידה במטבח של המוסד.', fabMenu: 'תפריט', menuTitle: 'תפריט HAMOSAD' },
-      en: { dir: 'ltr', label: '🌐 EN', addr: '67 Ibn Gabirol St, Tel Aviv', accBtn: 'Access', heroTagline: 'Prime beef, fresh brioche buns, and house-made chef sauces crafted daily in the heart of Tel Aviv.', orderBtn: 'Order Delivery', menuBtn: 'View Menu', storyTitle: 'Our Story', storyText: 'HAMOSAD was born from a simple love for an honest burger—never compromising on quality beef, fresh buns, or crispy fries.', chefsTitle: 'Chef Specials', chefsLead: 'Six signature burgers crafted carefully in our kitchen.', fabMenu: 'Menu', menuTitle: 'HAMOSAD Menu' },
-      fr: { dir: 'ltr', label: '🌐 FR', addr: '67 rue Ibn Gabirol, Tel Aviv', accBtn: 'Accès', heroTagline: 'Bœuf d’exception, brioche fraîche et sauces du chef préparées chaque matin au cœur de Tel Aviv.', orderBtn: 'Commander', menuBtn: 'Voir le Menu', storyTitle: 'Notre Histoire', storyText: 'HAMOSAD est né de l’amour simple du vrai burger, sans compromis sur la qualité.', chefsTitle: 'Spécialités du Chef', chefsLead: 'Six burgers signatures imaginés dans notre cuisine.', fabMenu: 'Menu', menuTitle: 'Menu HAMOSAD' },
-      ar: { dir: 'rtl', label: '🌐 ع', addr: 'ابن غبيرول 67، تل أبيب', accBtn: 'إتاحة', heroTagline: 'لحم فاخر، خبز بريوش طازج وصلصات شيف محضّرة يومياً في قلب تل أبيب.', orderBtn: 'للطلب والتوصيل', menuBtn: 'عرض القائمة', storyTitle: 'قصتنا', storyText: 'وُلد هاموساد من حب بسيط للبرغر الحقيقي دون أي تنازل عن جودة اللحم والطزاجة.', chefsTitle: 'أطباق الشيف المميزة', chefsLead: 'ستة أنواع برغر مميزة محضرة بعناية في مطبخنا.', fabMenu: 'القائمة', menuTitle: 'قائمة HAMOSAD' }
+      en: { dir: 'ltr', label: '🌐 EN', addr: '67 Ibn Gabirol St, Tel Aviv', accBtn: 'Access', heroTagline: 'Prime beef, fresh brioche buns, and house-made chef sauces crafted daily in the heart of Tel Aviv.', orderBtn: 'Order Delivery', menuBtn: 'View Menu', storyTitle: 'Our Story', storyText: 'HAMOSAD was born from a simple love for an honest burger.', chefsTitle: 'Chef Specials', chefsLead: 'Six signature burgers crafted carefully in our kitchen.', fabMenu: 'Menu', menuTitle: 'HAMOSAD Menu' },
+      fr: { dir: 'ltr', label: '🌐 FR', addr: '67 rue Ibn Gabirol, Tel Aviv', accBtn: 'Accès', heroTagline: 'Bœuf d’exception, brioche fraîche et sauces du chef préparées chaque matin.', orderBtn: 'Commander', menuBtn: 'Voir le Menu', storyTitle: 'Notre Histoire', storyText: 'HAMOSAD est né de l’amour simple du vrai burger.', chefsTitle: 'Spécialités du Chef', chefsLead: 'Six burgers signatures.', fabMenu: 'Menu', menuTitle: 'Menu HAMOSAD' },
+      ar: { dir: 'rtl', label: '🌐 ع', addr: 'ابن غبيرول 67، تل أبيب', accBtn: 'إتاحة', heroTagline: 'لحم فاخر، خبز بريوش طازج وصلصات شيف محضّرة يومياً.', orderBtn: 'للطلب والتوصيل', menuBtn: 'عرض القائمة', storyTitle: 'قصتنا', storyText: 'وُلد هاموساد من حب بسيط للبرغر الحقيقي.', chefsTitle: 'أطباق الشيف المميزة', chefsLead: 'ستة أنواع برغر مميزة.', fabMenu: 'القائمة', menuTitle: 'قائمة HAMOSAD' }
     };
     function toggleLangMenu() { document.getElementById('langMenu').classList.toggle('open'); }
-    function setLang(code) {
-      const t = i18n[code];
-      document.documentElement.dir = t.dir;
-      document.documentElement.lang = code;
+    function setLang(c) {
+      const t = i18n[c]; document.documentElement.dir = t.dir; document.documentElement.lang = c;
       document.getElementById('fabLang').textContent = t.label;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (t[key]) el.textContent = t[key];
-      });
+      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (t[k]) el.textContent = t[k]; });
       document.getElementById('langMenu').classList.remove('open');
     }
 
-    // 6. Ligne Claire Character Animation Engine (30s gap between characters, 3-minute repeat)
     function runChef() {
-      const el = document.getElementById('charChef');
-      if (!el || el.style.display === 'none') return;
-      el.style.display = 'block';
-      requestAnimationFrame(() => el.classList.add('show'));
-      setTimeout(() => {
-        el.classList.remove('show');
-        setTimeout(() => { el.style.display = 'none'; }, 1100);
-      }, 6000);
+      const el = document.getElementById('charChef'); if (!el || el.style.display === 'none') return;
+      el.style.display = 'block'; requestAnimationFrame(() => el.classList.add('show'));
+      setTimeout(() => { el.classList.remove('show'); setTimeout(() => { el.style.display = 'none'; }, 1100); }, 6000);
     }
-
     function runTeen() {
-      const el = document.getElementById('charTeen');
-      if (!el || el.style.display === 'none') return;
-      el.style.display = 'block';
-      el.classList.remove('flip');
-      requestAnimationFrame(() => el.classList.add('show'));
-      const crumbTimer = setInterval(() => spawnCrumbs(el, 2), 650);
-      setTimeout(() => {
-        clearInterval(crumbTimer);
-        el.classList.add('flip');
-        setTimeout(() => {
-          el.classList.remove('show');
-          setTimeout(() => { el.style.display = 'none'; el.classList.remove('flip'); }, 1100);
-        }, 450);
-      }, 3500);
+      const el = document.getElementById('charTeen'); if (!el || el.style.display === 'none') return;
+      el.style.display = 'block'; el.classList.remove('flip'); requestAnimationFrame(() => el.classList.add('show'));
+      const ct = setInterval(() => spawnCrumbs(el, 2), 650);
+      setTimeout(() => { clearInterval(ct); el.classList.add('flip'); setTimeout(() => { el.classList.remove('show'); setTimeout(() => { el.style.display = 'none'; el.classList.remove('flip'); }, 1100); }, 450); }, 3500);
     }
-
     function runWorker() {
-      const el = document.getElementById('charWorker');
-      if (!el || el.style.display === 'none') return;
-      el.style.display = 'block';
-      let top = -360;
-      el.style.top = top + 'px';
-
-      const drop = setInterval(() => {
-        top += 18;
-        if (top >= 0) { top = 0; clearInterval(drop); }
-        el.style.top = top + 'px';
-      }, 28);
-
-      setTimeout(() => {
-        const haul = setInterval(() => {
-          top -= (6 + Math.random() * 4);
-          el.style.top = top + 'px';
-          if (top <= -360) {
-            clearInterval(haul);
-            el.style.display = 'none';
-          }
-        }, 65);
-      }, 7500);
+      const el = document.getElementById('charWorker'); if (!el || el.style.display === 'none') return;
+      el.style.display = 'block'; let top = -360; el.style.top = top + 'px';
+      const drop = setInterval(() => { top += 18; if (top >= 0) { top = 0; clearInterval(drop); } el.style.top = top + 'px'; }, 28);
+      setTimeout(() => { const haul = setInterval(() => { top -= (6 + Math.random() * 4); el.style.top = top + 'px'; if (top <= -360) { clearInterval(haul); el.style.display = 'none'; } }, 65); }, 7500);
     }
-
-    function startCharacterCycle() {
-      runChef();
-      setTimeout(runTeen, 30000);
-      setTimeout(runWorker, 60000);
-    }
-
+    function startCharacterCycle() { runChef(); setTimeout(runTeen, 30000); setTimeout(runWorker, 60000); }
     setTimeout(startCharacterCycle, 10000);
     setInterval(startCharacterCycle, 180000);
   </script>
 </body>
 </html>
-
-
-     
+      
