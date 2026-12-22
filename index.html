@@ -6,163 +6,327 @@
   <title>HAMOSAD burger by chef | אבן גבירול 67, תל אביב</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Oswald:wght@500;600;700&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Oswald:wght@600;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-parchment: #EFE6D2;
-      --bg-card: #F7F1E3;
-      --border-soft: #D9CBB2;
-      --text-espresso: #2B2623;
-      --text-muted: #5C534C;
-      --accent-orange: #C25E2A;
-      --accent-mustard: #D99B26;
-      --shadow-soft: 0 12px 30px rgba(43, 38, 35, 0.12);
+      --bg: #FBF7EE;
+      --card: #FFFFFF;
+      --dark: #1F1A17;
+      --accent: #D96B27;
+      --accent-hover: #B85518;
+      --gold: #D99B26;
+      --muted: #6B5E54;
+      --border: #EAE0CF;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: var(--bg-parchment);
-      color: var(--text-espresso);
       font-family: 'Rubik', sans-serif;
+      background-color: var(--bg);
+      color: var(--dark);
       line-height: 1.6;
       overflow-x: hidden;
     }
+    body.high-contrast { filter: contrast(1.25); background: #000; color: #FFF; }
+    body.large-text { font-size: 118%; }
 
-    body.acc-high-contrast { background: #000 !important; color: #FFD600 !important; }
-    body.acc-high-contrast header, body.acc-high-contrast section, body.acc-high-contrast footer,
-    body.acc-high-contrast .modal-box, body.acc-high-contrast .chef-card, body.acc-high-contrast .acc-panel {
-      background: #111 !important; color: #FFD600 !important; border-color: #FFD600 !important;
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #FFF;
+      overflow: hidden;
     }
-    body.acc-highlight-links a, body.acc-highlight-links button { outline: 2px solid var(--accent-mustard) !important; text-decoration: underline !important; }
-    body.acc-readable-font, body.acc-readable-font * { font-family: Arial, Helvetica, sans-serif !important; }
-    body.acc-pause-anim *, body.acc-pause-anim *::before, body.acc-pause-anim *::after { animation: none !important; transition: none !important; }
-
-    /* Header */
-    header {
-      position: sticky; top: 0; z-index: 900;
-      background: rgba(239, 230, 210, 0.96); backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-soft); padding: 10px 14px;
-    }
-    .header-inner {
-      max-width: 1200px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .brand-bar {
-      display: flex; align-items: center; gap: 8px;
-      text-decoration: none; color: var(--text-espresso); min-width: 0;
-    }
-    .brand-text-wrap { display: flex; flex-direction: column; line-height: 1.1; }
-    .brand-name {
-      font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.3rem;
-      letter-spacing: 1px; color: var(--accent-orange); white-space: nowrap;
-    }
-    .brand-address {
-      font-size: 0.72rem; color: var(--text-muted); white-space: nowrap; font-weight: 700;
-    }
-    .btn-acc-top {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--bg-card); color: var(--text-espresso);
-      border: 1.5px solid var(--border-soft); border-radius: 999px;
-      padding: 6px 12px; font-size: 0.8rem; font-weight: 700;
-      cursor: pointer; font-family: 'Rubik', sans-serif;
-      transition: all 0.2s ease; flex-shrink: 0;
-    }
-    .btn-acc-top svg { width: 16px; height: 16px; stroke: var(--accent-orange); fill: none; }
-    .btn-acc-top:hover { border-color: var(--accent-orange); background: #fff; }
-
-    /* Accessibility Panel */
-    .acc-panel { display: none; position: fixed; top: 64px; left: 16px; z-index: 1200; width: 280px; background: var(--bg-card); border: 2px solid var(--accent-orange); border-radius: 16px; padding: 18px; box-shadow: var(--shadow-soft); }
-    .acc-panel.open { display: block; }
-    .acc-panel h3 { font-size: 1rem; margin-bottom: 12px; color: var(--accent-orange); display: flex; justify-content: space-between; align-items: center; }
-    .acc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .acc-btn { background: var(--bg-parchment); border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px; font-size: 0.82rem; font-weight: 600; color: var(--text-espresso); cursor: pointer; font-family: 'Rubik', sans-serif; }
-    .acc-btn-full { grid-column: span 2; }
-    .acc-statement-link { display: block; margin-top: 10px; text-align: center; font-size: 0.8rem; color: var(--accent-orange); text-decoration: underline; cursor: pointer; background: none; border: none; width: 100%; font-family: 'Rubik', sans-serif; }
-
-    /* Hero */
-    .hero { position: relative; min-height: 78vh; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; background: #1d1917; padding: 40px 20px; }
     .hero-slides { position: absolute; inset: 0; z-index: 0; }
-    .hero-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.2s ease-in-out; filter: brightness(0.45); }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out;
+    }
     .hero-slide.active { opacity: 1; }
-    .hero-content { position: relative; z-index: 2; max-width: 780px; color: #F7F1E3; }
-    .hero-logo { font-family: 'Oswald', sans-serif; font-size: clamp(3.6rem, 11vw, 7rem); font-weight: 700; letter-spacing: 3px; line-height: 1; color: var(--accent-orange); direction: ltr; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; }
-    #biteO { display: inline-block; color: var(--accent-orange); transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.1s; will-change: clip-path, transform; }
-    .crumb-particle { position: fixed; width: 7px; height: 7px; background: var(--accent-mustard); border-radius: 50%; pointer-events: none; z-index: 2000; animation: crumbFly 0.7s ease-out forwards; }
-    @keyframes crumbFly { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; } }
-    .hero-sub { font-family: 'Amatic SC', cursive; font-size: clamp(2rem, 4.5vw, 3rem); color: var(--accent-mustard); letter-spacing: 2px; margin-top: 4px; }
-    .hero-tagline { font-size: clamp(1rem, 2.2vw, 1.2rem); margin: 18px auto 28px; max-width: 560px; color: #EFE6D2; }
-    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .btn-primary { background: var(--accent-mustard); color: var(--text-espresso); border: none; border-radius: 999px; padding: 14px 30px; font-size: 1rem; font-weight: 800; cursor: pointer; font-family: 'Rubik', sans-serif; }
-    .btn-secondary { background: transparent; color: #F7F1E3; border: 2px solid #F7F1E3; border-radius: 999px; padding: 12px 26px; font-size: 0.98rem; font-weight: 700; cursor: pointer; font-family: 'Rubik', sans-serif; }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20,16,13,0.68) 0%, rgba(20,16,13,0.55) 55%, rgba(20,16,13,0.82) 100%);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      padding: 24px;
+    }
+    .hero-logo {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(3.4rem, 11vw, 6.2rem);
+      letter-spacing: 0.06em;
+      line-height: 1;
+      text-transform: uppercase;
+      color: #FFF;
+      text-shadow: 0 6px 24px rgba(0,0,0,0.45);
+      cursor: pointer;
+      user-select: none;
+    }
+    .hero-sub {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1rem, 2.8vw, 1.4rem);
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      margin-top: 6px;
+      text-transform: lowercase;
+    }
+    .hero-address {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 5px 16px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px;
+      font-size: 0.95rem;
+      backdrop-filter: blur(4px);
+    }
+    .hero-tagline {
+      margin: 20px auto 28px;
+      font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+      color: #F4ECDD;
+      max-width: 600px;
+    }
+    .cta-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFF;
+      border: none;
+      padding: 14px 34px;
+      border-radius: 999px;
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(217,107,39,0.42);
+      transition: transform 0.2s, background 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
 
     /* Sections */
-    section { max-width: 1120px; margin: 0 auto; padding: 56px 20px; }
+    section { max-width: 1120px; margin: 0 auto; padding: 68px 20px; }
     .section-title {
-      font-family: 'Amatic SC', 'Rubik', sans-serif;
-      font-size: clamp(2.8rem, 6vw, 4rem);
-      letter-spacing: 1px;
-      color: var(--accent-orange);
+      font-family: 'Amatic SC', cursive;
+      font-size: clamp(2.6rem, 6vw, 3.8rem);
       text-align: center;
-      margin-bottom: 10px;
+      color: var(--dark);
+      margin-bottom: 12px;
       line-height: 1.1;
     }
-    .section-lead { text-align: center; max-width: 680px; margin: 0 auto 30px; color: var(--text-muted); font-size: 1.02rem; }
-
+    .section-lead {
+      text-align: center;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 36px;
+      font-size: 1.05rem;
+    }
     .story-banner {
-      width: 100%; max-height: 360px; object-fit: cover; border-radius: 18px;
-      border: 2px solid var(--border-soft); box-shadow: var(--shadow-soft); display: block; margin: 0 auto;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 22px;
+      box-shadow: 0 14px 34px rgba(31,26,23,0.12);
     }
 
-    .chefs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
-    .chef-card {
-      background: var(--bg-card); border: 1px solid var(--border-soft);
-      border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-soft);
-      transition: transform 0.2s ease;
+    /* Chefs Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
     }
-    .chef-card:hover { transform: translateY(-4px); }
-    .chef-img { width: 100%; height: 200px; object-fit: cover; display: block; }
-    .chef-body { padding: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(31,26,23,0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card img { width: 100%; height: 220px; object-fit: cover; }
+    .card-body { padding: 18px 20px 22px; display: flex; flex-direction: column; flex: 1; }
     .chef-badge {
       display: inline-block;
-      background: rgba(217, 155, 38, 0.18);
-      color: var(--accent-orange);
-      border: 1px solid rgba(194, 94, 42, 0.35);
-      border-radius: 999px;
-      padding: 2px 10px;
-      font-size: 0.78rem;
+      align-self: flex-start;
+      background: #F4E9D4;
+      color: #8A5A10;
+      font-size: 0.82rem;
       font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .card-title {
+      font-family: 'Amatic SC', cursive;
+      font-size: 2rem;
+      color: var(--dark);
+      line-height: 1.1;
       margin-bottom: 6px;
     }
-    .chef-card h3 {
-      font-family: 'Amatic SC', 'Rubik', sans-serif;
-      font-size: 2.1rem;
-      color: var(--accent-orange);
-      margin-bottom: 4px;
-      line-height: 1.1;
+    .card-desc { color: var(--muted); font-size: 0.94rem; flex: 1; margin-bottom: 14px; }
+    .price { font-weight: 700; font-size: 1.15rem; color: var(--accent); }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: #E7DEC8;
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 0.95rem;
     }
-    .chef-card p { color: var(--text-muted); font-size: 0.92rem; }
-    .chef-price { display: block; margin-top: 10px; font-weight: 800; color: var(--text-espresso); font-size: 0.98rem; }
+    footer a { color: var(--gold); text-decoration: none; }
 
-    footer { background: #2B2623; color: #EFE6D2; text-align: center; padding: 36px 20px; border-top: 4px solid var(--accent-mustard); }
-    footer .footer-brand { font-family: 'Oswald', sans-serif; font-size: 1.8rem; color: var(--accent-mustard); letter-spacing: 2px; }
-    footer p { margin-top: 6px; font-size: 0.95rem; opacity: 0.9; }
-
-    .fab-menu { position: fixed; bottom: 20px; right: 20px; z-index: 950; background: var(--accent-orange); color: #fff; border: none; border-radius: 999px; padding: 13px 22px; font-weight: 800; font-size: 0.95rem; cursor: pointer; box-shadow: 0 8px 22px rgba(194, 94, 42, 0.45); font-family: 'Rubik', sans-serif; }
-    .fab-lang { position: fixed; bottom: 20px; left: 20px; z-index: 950; background: var(--bg-card); color: var(--text-espresso); border: 2px solid var(--border-soft); border-radius: 999px; padding: 10px 16px; font-weight: 700; font-size: 0.9rem; cursor: pointer; font-family: 'Rubik', sans-serif; }
-    .lang-menu { display: none; position: fixed; bottom: 70px; left: 20px; z-index: 951; background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-soft); }
+    /* Floating Action Buttons */
+    .fab-menu {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 950;
+      background: var(--dark);
+      color: #FFF;
+      border: 2px solid var(--gold);
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    }
+    .fab-lang-wrap {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 960;
+    }
+    .fab-lang {
+      background: rgba(31,26,23,0.88);
+      color: #FFF;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .lang-menu {
+      display: none;
+      position: absolute;
+      top: 44px;
+      left: 0;
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.18);
+      min-width: 120px;
+    }
     .lang-menu.open { display: block; }
-    .lang-menu button { display: block; width: 100%; padding: 10px 18px; border: none; background: transparent; text-align: start; cursor: pointer; font-weight: 600; color: var(--text-espresso); font-family: 'Rubik', sans-serif; }
+    .lang-menu button {
+      display: block;
+      width: 100%;
+      text-align: right;
+      background: none;
+      border: none;
+      padding: 10px 14px;
+      font-family: 'Rubik', sans-serif;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .lang-menu button:hover { background: #F4E9D4; }
 
-    .modal-overlay { display: none; position: fixed; inset: 0; z-index: 1500; background: rgba(29, 25, 23, 0.72); align-items: center; justify-content: center; padding: 16px; }
-    .modal-overlay.open { display: flex; }
-    .modal-box { background: var(--bg-card); color: var(--text-espresso); border: 2px solid var(--border-soft); border-radius: 20px; max-width: 560px; width: 100%; max-height: 86vh; overflow-y: auto; padding: 26px; position: relative; box-shadow: var(--shadow-soft); }
-    .modal-close { position: absolute; top: 14px; left: 14px; background: var(--bg-parchment); border: 1px solid var(--border-soft); border-radius: 50%; width: 34px; height: 34px; font-size: 1.1rem; font-weight: bold; cursor: pointer; }
-    .modal-box h2 { font-family: 'Amatic SC', 'Rubik', sans-serif; color: var(--accent-orange); margin-bottom: 16px; font-size: 2.6rem; line-height: 1.1; }
-    .delivery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .delivery-btn { display: flex; align-items: center; justify-content: center; padding: 16px; border-radius: 14px; border: 2px solid var(--border-soft); background: #fff; color: var(--text-espresso); font-weight: 800; text-decoration: none; }
-    .menu-item { border-bottom: 1px dashed var(--border-soft); padding: 12px 0; display: flex; justify-content: space-between; gap: 12px; }
+    .fab-acc {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 950;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #1B4F72;
+      color: #FFF;
+      border: 2px solid #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+    }
+
+    /* Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(0,0,0,0.65);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: #FFF;
+      color: var(--dark);
+      width: 100%;
+      max-width: 600px;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 26px 24px;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      background: #F4E9D4;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border);
+    }
     .menu-item:last-child { border-bottom: none; }
-    .menu-price { font-weight: 800; color: var(--accent-orange); white-space: nowrap; }
+    .menu-name { font-family: 'Amatic SC', cursive; font-size: 1.75rem; line-height: 1.05; }
+    .menu-desc { font-size: 0.88rem; color: var(--muted); }
+    .acc-btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+    .acc-opt {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 500;
+    }
+
+    /* Characters & Animations */
     .char-actor { position: fixed; z-index: 850; pointer-events: none; display: none; }
     .char-actor img { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 16px rgba(43, 38, 35, 0.22)); }
 
@@ -189,217 +353,209 @@
       75% { transform: translateX(-49%) rotate(3deg); }
     }
     @keyframes steamRise {
-      0% { transform: translateY(0) scale(0.8); opacity: 0.9; }
-      100% { transform: translateY(-35px) scale(1.4); opacity: 0; }
+      0% { transform: translateY(0) scale(0.8); opacity: 0.95; }
+      100% { transform: translateY(-38px) scale(1.45); opacity: 0; }
+    }
+    @keyframes crumbFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(90px) rotate(220deg); opacity: 0; }
     }
 
-    #charChef { bottom: 0; right: -240px; width: 160px; transition: right 2.2s linear; }
-    #charChef.show { right: 24px; }
+    #charChef { bottom: 0; right: -240px; width: 155px; transition: right 2.2s linear; }
+    #charChef.show { right: 20px; }
     #charChef.walking img { animation: walkBob 0.35s ease-in-out infinite; }
     #charChef.sipping img { animation: sipCoffee 1.8s ease-in-out; }
 
-    #charTeen { bottom: 0; left: -240px; width: 155px; transition: left 2.2s linear; }
-    #charTeen.show { left: 24px; }
+    #charTeen { bottom: 0; left: -240px; width: 150px; transition: left 2.2s linear; }
+    #charTeen.show { left: 20px; }
     #charTeen.walking img { animation: walkBob 0.35s ease-in-out infinite; }
     #charTeen.biting img { animation: biteChomp 0.35s ease-in-out; }
     #charTeen.flip { transform: scaleX(-1); }
 
-    #charWorker { top: -380px; left: 50%; transform: translateX(-50%); width: 190px; pointer-events: auto; text-align: center; transform-origin: top center; }
+    #charWorker { top: -380px; left: 50%; transform: translateX(-50%); width: 180px; pointer-events: auto; text-align: center; transform-origin: top center; }
     #charWorker.swinging { animation: workerSwing 1.8s ease-in-out infinite; }
     #charWorker.struggling { animation: workerStruggle 0.25s linear infinite; }
     .worker-rope { width: 3px; height: 180px; background: repeating-linear-gradient(180deg, #5C4328 0 6px, #8C6A42 6px 12px); margin: -180px auto 0; }
     .worker-link { display: inline-block; cursor: pointer; text-decoration: none; position: relative; }
 
     .char-bubble {
-      position: absolute; top: -28px; left: 50%; transform: translateX(-50%);
+      position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
       background: #F7F1E3; border: 2px solid #D99B26; border-radius: 999px;
-      padding: 2px 10px; font-size: 1.15rem; box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      padding: 2px 10px; font-size: 1.15rem; box-shadow: 0 4px 10px rgba(0,0,0,0.18);
       opacity: 0; transition: opacity 0.25s ease; white-space: nowrap;
     }
     .char-bubble.visible { opacity: 1; }
     .steam-dot {
-      position: fixed; font-size: 1.1rem; pointer-events: none; z-index: 2000;
+      position: fixed; font-size: 1.15rem; pointer-events: none; z-index: 2000;
       animation: steamRise 1.2s ease-out forwards;
     }
-      #charChef { width: 120px; } #charTeen { width: 115px; } #charWorker { width: 150px; }
+    .crumb {
+      position: fixed; width: 7px; height: 7px; background: #B87D3B; border-radius: 2px;
+      pointer-events: none; z-index: 2000; animation: crumbFall 0.9s ease-in forwards;
+    }
+
+    @media (max-width: 600px) {
+      #charChef { width: 125px; }
+      #charTeen { width: 120px; }
+      #charWorker { width: 145px; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <a href="#top" class="brand-bar">
-        <svg width="34" height="30" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M10 26C10 13.5 19.8 6 32 6C44.2 6 54 13.5 54 26" stroke="#D99B26" stroke-width="3.2" stroke-linecap="round"/>
-          <line x1="8" y1="26" x2="56" y2="26" stroke="#D99B26" stroke-width="3.2" stroke-linecap="round"/>
-          <circle cx="24" cy="14" r="1.8" fill="#D99B26"/>
-          <circle cx="32" cy="11.5" r="1.8" fill="#D99B26"/>
-          <circle cx="40" cy="14" r="1.8" fill="#D99B26"/>
-          <rect x="6" y="31.5" width="52" height="7" rx="3.5" stroke="#D99B26" stroke-width="3.2"/>
-          <path d="M11 43.5H53C53 47.6 49.6 50.5 45.5 50.5H18.5C14.4 50.5 11 47.6 11 43.5Z" stroke="#D99B26" stroke-width="3.2" stroke-linejoin="round"/>
-        </svg>
-        <div class="brand-text-wrap">
-          <span class="brand-name">HAMOSAD</span>
-          <span class="brand-address" data-i18n="addr">אבן גבירול 67, תל אביב</span>
-        </div>
-      </a>
-      <button class="btn-acc-top" id="btnAccToggle" type="button" aria-label="תפריט נגישות">
-        <svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="4.5" r="1.5"/>
-          <path d="M5 9.5h14M12 9.5v5.5M9.5 21l2.5-6 2.5 6"/>
-        </svg>
-        <span data-i18n="accBtn">נגישות</span>
-      </button>
+
+  <!-- Language Switcher -->
+  <div class="fab-lang-wrap">
+    <button class="fab-lang" id="fabLang" type="button" onclick="toggleLangMenu()">HE</button>
+    <div class="lang-menu" id="langMenu">
+      <button type="button" onclick="setLang('he')">עברית</button>
+      <button type="button" onclick="setLang('en')">English</button>
+      <button type="button" onclick="setLang('ru')">Русский</button>
+      <button type="button" onclick="setLang('ar')">العربية</button>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <header id="top" class="hero">
+    <div class="hero-slides" aria-hidden="true">
+      <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1600&q=80')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1600&q=80')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1600&q=80')"></div>
+    </div>
+    <div class="hero-content">
+      <h1 class="hero-logo" onclick="runBites()" title="HAMOSAD">HAMOSAD</h1>
+      <div class="hero-sub">burger by chef</div>
+      <div class="hero-address" data-i18n="address">אבן גבירול 67, תל אביב</div>
+      <p class="hero-tagline" data-i18n="heroTagline">בשר מובחר שנטחן כל בוקר במקום, לחמניות רכות ומנות שף שלא תמצאו בשום מקום אחר.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://wolt.com/he/isr/tel-aviv/restaurant/hamosad-le-hamburgers" target="_blank" rel="noopener noreferrer" data-i18n="orderBtn">להזמנת משלוחים</a>
+      </div>
     </div>
   </header>
 
-  <div class="acc-panel" id="accPanel" role="dialog" aria-label="הגדרות נגישות">
-    <h3><span data-i18n="accMenuTitle">תפריט נגישות</span><button type="button" id="btnAccClose" style="background:none;border:none;font-size:1.1rem;cursor:pointer;">✕</button></h3>
-    <div class="acc-grid">
-      <button class="acc-btn" type="button" onclick="changeFontSize(1)" data-i18n="accInc">הגדל טקסט +</button>
-      <button class="acc-btn" type="button" onclick="changeFontSize(-1)" data-i18n="accDec">הקטן טקסט -</button>
-      <button class="acc-btn" type="button" onclick="toggleAccClass('acc-high-contrast')" data-i18n="accContrast">ניגודיות גבוהה</button>
-      <button class="acc-btn" type="button" onclick="toggleAccClass('acc-highlight-links')" data-i18n="accLinks">הדגשת קישורים</button>
-      <button class="acc-btn" type="button" onclick="toggleAccClass('acc-readable-font')" data-i18n="accFont">גופן קריא</button>
-      <button class="acc-btn" type="button" onclick="toggleAccClass('acc-pause-anim')" data-i18n="accPause">עצור אנימציות</button>
-      <button class="acc-btn acc-btn-full" type="button" onclick="resetAcc()" data-i18n="accReset">איפוס הגדרות</button>
-    </div>
-    <button class="acc-statement-link" type="button" onclick="openModal('accStatementModal')" data-i18n="accStmtLink">הצהרת נגישות (ת״י 5568)</button>
-  </div>
-
-  <main id="top" class="hero">
-    <div class="hero-slides" aria-hidden="true">
-      <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1600&q=80');"></div>
-      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1600&q=80');"></div>
-      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1600&q=80');"></div>
-    </div>
-    <div class="hero-content">
-      <h1 class="hero-logo" onclick="runBites()" title="HAMOSAD">HAM<span id="biteO">O</span>SAD</h1>
-      <div class="hero-sub">burger by chef</div>
-      <p class="hero-tagline" data-i18n="heroTagline">בשר מובחר שנטחן כל בוקר במקום, לחמניית בריוש טרייה ושיתופי פעולה עם השפים המובילים.</p>
-      <div class="cta-row">
-        <button class="btn-primary" type="button" onclick="openModal('deliveryModal')" data-i18n="orderBtn">להזמנת משלוחים</button></div>
-  </main>
-
+  <!-- Story -->
   <section id="story">
     <h2 class="section-title" data-i18n="storyTitle">הסיפור שלנו</h2>
-    <p class="section-lead" data-i18n="storyText">המוסד נולד מאהבה פשוטה להמבורגר אמיתי — קציצות בקר עסיסיות שנטחנות כל בוקר מנתחים מובחרים, לצד מנות דגל שנולדו בשיתוף פעולה עם שפים אורחים.</p>
+    <p class="section-lead" data-i18n="storyText">קציצות בקר עסיסיות שנטחנות כל בוקר מנתחים מובחרים, לצד שיתופי פעולה בלעדיים עם מיטב השפים בישראל — הכל במקום אחד באבן גבירול 67.</p>
     <img class="story-banner" src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=1200&q=80" alt="HAMOSAD Burger" />
   </section>
 
+  <!-- Chefs Collabs -->
   <section id="chefs">
-    <h2 class="section-title" data-i18n="chefsTitle">המבורגר שף ושיתופי פעולה</h2>
-    <p class="section-lead" data-i18n="chefsLead">מנות החתימה שנוצרו במטבח של המוסד יחד עם השפים שלנו.</p>
-    <div class="chefs-grid">
-      <div class="chef-card">
-        <img class="chef-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="ארץ הפלאות" />
-        <div class="chef-body">
+    <h2 class="section-title" data-i18n="chefsTitle">שיתופי פעולה עם שפים</h2>
+    <p class="section-lead" data-i18n="chefsLead">המנות המובילות מהתפריט שלנו בוולט, בחתימת השפים המוכשרים שלנו.</p>
+    <div class="grid">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" alt="ארץ הפלאות" />
+        <div class="card-body">
           <span class="chef-badge" data-i18n="c1Chef">שף יפתח קורן</span>
-          <h3 data-i18n="c1Title">ארץ הפלאות</h3>
-          <p data-i18n="c1Desc">קציצת בקר עסיסית שנטחנת כל בוקר מנתחים מובחרים, עם הטוויסט הייחודי של שף יפתח קורן.</p>
-          <span class="chef-price">₪62.00</span>
+          <h3 class="card-title" data-i18n="c1Title">ארץ הפלאות</h3>
+          <p class="card-desc" data-i18n="c1Desc">קציצת בקר מנתחים מובחרים, עם הטוויסט הייחודי של שף יפתח קורן.</p>
+          <span class="price">₪62.00</span>
         </div>
-      </div>
-      <div class="chef-card">
-        <img class="chef-img" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80" alt="המבורגר של יושע" />
-        <div class="chef-body">
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80" alt="המבורגר של יושע" />
+        <div class="card-body">
           <span class="chef-badge" data-i18n="c2Chef">שף דן יושע</span>
-          <h3 data-i18n="c2Title">המבורגר של יושע</h3>
-          <p data-i18n="c2Desc">קציצת בקר עסיסית שנטחנת כל בוקר מנתחים מובחרים, בחתימת הטעמים של שף דן יושע.</p>
-          <span class="chef-price">₪60.00</span>
+          <h3 class="card-title" data-i18n="c2Title">המבורגר של יושע</h3>
+          <p class="card-desc" data-i18n="c2Desc">קציצת בקר מנתחים מובחרים, בחתימת הטעמים של שף דן יושע.</p>
+          <span class="price">₪60.00</span>
         </div>
-      </div>
-      <div class="chef-card">
-        <img class="chef-img" src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=700&q=80" alt="המבורגר טראמפ" />
-        <div class="chef-body">
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80" alt="המבורגר טראמפ" />
+        <div class="card-body">
           <span class="chef-badge" data-i18n="c3Chef">שף דן יושע</span>
-          <h3 data-i18n="c3Title">המבורגר טראמפ</h3>
-          <p data-i18n="c3Desc">קציצת בקר עסיסית שנטחנת כל בוקר מנתחים מובחרים, טבעת בצל קריספית וטאץ׳ של שף דן יושע.</p>
-          <span class="chef-price">₪62.00</span>
+          <h3 class="card-title" data-i18n="c3Title">המבורגר טראמפ</h3>
+          <p class="card-desc" data-i18n="c3Desc">קציצת בקר מנתחים מובחרים, טבעת בצל קריספית וטאץ' של שף דן יושע.</p>
+          <span class="price">₪62.00</span>
         </div>
-      </div>
-      <div class="chef-card">
-        <img class="chef-img" src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=700&q=80" alt="אל צ'אפו" />
-        <div class="chef-body">
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=800&q=80" alt="אל צ'אפו" />
+        <div class="card-body">
           <span class="chef-badge" data-i18n="c4Chef">שף עילי בקר</span>
-          <h3 data-i18n="c4Title">אל צ׳אפו</h3>
-          <p data-i18n="c4Desc">קציצת בקר עסיסית שנטחנת כל בוקר מנתחים מובחרים, בנגיעה פיקנטית של שף עילי בקר.</p>
-          <span class="chef-price">₪62.00</span>
+          <h3 class="card-title" data-i18n="c4Title">אל צ'אפו</h3>
+          <p class="card-desc" data-i18n="c4Desc">המבורגר עז טעמים ברוח מקסיקנית בחתימת שף עילי בקר.</p>
+          <span class="price">₪62.00</span>
         </div>
-      </div>
-      <div class="chef-card">
-        <img class="chef-img" src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=700&q=80" alt="צ'יקן אמריקה" />
-        <div class="chef-body">
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80" alt="צ'יקן אמריקה" />
+        <div class="card-body">
           <span class="chef-badge" data-i18n="c5Chef">שף אביב סולימני</span>
-          <h3 data-i18n="c5Title">צ׳יקן אמריקה</h3>
-          <p data-i18n="c5Desc">צ׳יקן קריספי אמריקאי בציפוי תערובת קורנפלקס מיוחדת מבית שף אביב סולימני.</p>
-          <span class="chef-price">₪74.00 (ארוחה)</span>
+          <h3 class="card-title" data-i18n="c5Title">צ'יקן אמריקה</h3>
+          <p class="card-desc" data-i18n="c5Desc">כריך עוף פריך בסגנון אמריקאי עם רטבים מיוחדים של שף אביב סולימני.</p>
+          <span class="price">₪74.00</span>
         </div>
-      </div>
-      <div class="chef-card">
-        <img class="chef-img" src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=700&q=80" alt="סמאשבורגר המוסד" />
-        <div class="chef-body">
-          <span class="chef-badge" data-i18n="c6Chef">ספיישל המוסד</span>
-          <h3 data-i18n="c6Title">סמאשבורגר</h3>
-          <p data-i18n="c6Desc">קציצת סמאש כפולה שנטחנת כל בוקר מנתחים מובחרים בלחמנייה רכה עם אורוגולה וצ׳דר.</p>
-          <span class="chef-price">₪59.00</span>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=800&q=80" alt="סמאשבורגר" />
+        <div class="card-body">
+          <span class="chef-badge" data-i18n="c6Chef">קלאסיקה של המוסד</span>
+          <h3 class="card-title" data-i18n="c6Title">סמאשבורגר</h3>
+          <p class="card-desc" data-i18n="c6Desc">בקר צרוב דק-קריספי על הפלנצ'ה בלחמנייה רכה.</p>
+          <span class="price">₪59.00</span>
         </div>
-      </div>
+      </article>
     </div>
   </section>
 
   <footer>
-    <div class="footer-brand">HAMOSAD</div>
-    <p data-i18n="addr">אבן גבירול 67, תל אביב</p>
-    <p style="font-size:0.82rem;opacity:0.7;margin-top:10px;">© 2026 HAMOSAD burger by chef</p>
+    <p><strong>HAMOSAD burger by chef</strong> — <span data-i18n="address">אבן גבירול 67, תל אביב</span></p>
+    <p style="margin-top:8px;">
+      <a href="https://wolt.com/he/isr/tel-aviv/restaurant/hamosad-le-hamburgers" target="_blank" rel="noopener noreferrer">Wolt</a> ·
+      <a href="https://hamosad-2a4323c374.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="clubLink">מועדון והטבה 15%</a>
+    </p>
   </footer>
 
-  <button class="fab-menu" id="fabMenu" type="button" onclick="openModal('menuModal')" data-i18n="fabMenu">תפריט</button>
-  <button class="fab-lang" id="fabLang" type="button" onclick="toggleLangMenu()">עב</button>
-  <div class="lang-menu" id="langMenu">
-    <button type="button" onclick="setLang('he')">עברית</button>
-    <button type="button" onclick="setLang('en')">English</button>
-    <button type="button" onclick="setLang('fr')">Français</button>
-    <button type="button" onclick="setLang('ar')">العربية</button>
-  </div>
+  <!-- Floating Menu Button -->
+  <button class="fab-menu" type="button" onclick="openModal('menuModal')" data-i18n="fabMenu">תפריט</button>
 
-  <div class="modal-overlay" id="deliveryModal" onclick="closeOnOverlay(event, 'deliveryModal')">
-    <div class="modal-box">
-      <button class="modal-close" type="button" onclick="closeModal('deliveryModal')">✕</button>
-      <h2 data-i18n="orderBtn">להזמנת משלוחים</h2>
-      <div class="delivery-grid">
-        <a class="delivery-btn" href="https://wolt.com" target="_blank" rel="noopener noreferrer">Wolt</a>
-        <a class="delivery-btn" href="https://www.10bis.co.il" target="_blank" rel="noopener noreferrer">10bis</a>
-        <a class="delivery-btn" href="https://www.mishloha.co.il" target="_blank" rel="noopener noreferrer">Mishloha</a>
-        <a class="delivery-btn" href="https://www.haat.delivery" target="_blank" rel="noopener noreferrer">Haat</a>
-      </div>
-    </div>
-  </div>
+  <!-- Floating Accessibility Button (SVG) -->
+  <button class="fab-acc" type="button" aria-label="נגישות" onclick="openModal('accModal')">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="4.5" r="2"></circle>
+      <path d="M5 9.5l7 1.5 7-1.5"></path>
+      <path d="M12 11v4l-3 5"></path>
+      <path d="M12 15l3 5"></path>
+    </svg>
+  </button>
 
-  <div class="modal-overlay" id="menuModal" onclick="closeOnOverlay(event, 'menuModal')">
+  <!-- Menu Modal -->
+  <div id="menuModal" class="modal" role="dialog" aria-modal="true">
     <div class="modal-box">
       <button class="modal-close" type="button" onclick="closeModal('menuModal')">✕</button>
-      <h2 data-i18n="menuTitle">תפריט HAMOSAD</h2>
-      <div class="menu-item"><div><h4 data-i18n="m1Title">המבורגר</h4><p data-i18n="m1Desc">קציצת בקר עסיסית בלחמנייה רכה עם רוטב איולי הבית</p></div><span class="menu-price">₪49</span></div>
-      <div class="menu-item"><div><h4 data-i18n="m2Title">צ׳יזבורגר המוסד</h4><p data-i18n="m2Desc">קציצת בקר עסיסית עם איולי הבית, ארוגולה וצ׳דר</p></div><span class="menu-price">₪57</span></div>
-      <div class="menu-item"><div><h4 data-i18n="m3Title">המבורגר האיטלקי</h4><p data-i18n="m3Desc">קציצת בקר 200 גר׳ עם מיונז, אורוגולה וריבת בצל</p></div><span class="menu-price">₪60</span></div>
-      <div class="menu-item"><div><h4 data-i18n="m4Title">ארץ הפלאות (שף יפתח קורן)</h4><p data-i18n="m4Desc">קציצת בקר עסיסית שנטחנת כל בוקר מנתחים מובחרים</p></div><span class="menu-price">₪62</span></div>
-      <div class="menu-item"><div><h4 data-i18n="m5Title">אל צ׳אפו (שף עילי בקר)</h4><p data-i18n="m5Desc">קציצת בקר עסיסית בנגיעה פיקנטית</p></div><span class="menu-price">₪62</span></div>
-      <div class="menu-item"><div><h4 data-i18n="m6Title">המבורגר של יושע (שף דן יושע)</h4><p data-i18n="m6Desc">קציצת בקר עסיסית שנטחנת כל בוקר</p></div><span class="menu-price">₪60</span></div>
-      <div class="menu-item"><div><h4 data-i18n="m7Title">המבורגר טראמפ (שף דן יושע)</h4><p data-i18n="m7Desc">קציצת בקר עסיסית עם טבעת בצל קריספית</p></div><span class="menu-price">₪62</span></div>
-      <div class="menu-item"><div><h4 data-i18n="m8Title">סמאשבורגר כפול</h4><p data-i18n="m8Desc">קציצת סמאש כפולה בלחמנייה רכה עם אורוגולה</p></div><span class="menu-price">₪59</span></div>
-      <div class="menu-item"><div><h4 data-i18n="m9Title">צ׳יזבורגר טבעוני</h4><p data-i18n="m9Desc">קציצת ביונד מיט עם גבינת צ׳דר טבעונית וירקות טריים</p></div><span class="menu-price">₪59</span></div>
+      <h3 class="section-title" style="font-size:2.4rem;" data-i18n="menuModalTitle">התפריט המלא</h3>
+      <div class="menu-item"><div><div class="menu-name">ארץ הפלאות</div><div class="menu-desc">שף יפתח קורן</div></div><span class="price">₪62</span></div>
+      <div class="menu-item"><div><div class="menu-name">המבורגר של יושע</div><div class="menu-desc">שף דן יושע</div></div><span class="price">₪60</span></div>
+      <div class="menu-item"><div><div class="menu-name">המבורגר טראמפ</div><div class="menu-desc">שף דן יושע · טבעת בצל קריספית</div></div><span class="price">₪62</span></div>
+      <div class="menu-item"><div><div class="menu-name">אל צ'אפו</div><div class="menu-desc">שף עילי בקר</div></div><span class="price">₪62</span></div>
+      <div class="menu-item"><div><div class="menu-name">צ'יקן אמריקה</div><div class="menu-desc">שף אביב סולימני</div></div><span class="price">₪74</span></div>
+      <div class="menu-item"><div><div class="menu-name">סמאשבורגר</div><div class="menu-desc">בקר צרוב קריספי על הפלנצ'ה</div></div><span class="price">₪59</span></div>
     </div>
   </div>
 
-  <div class="modal-overlay" id="accStatementModal" onclick="closeOnOverlay(event, 'accStatementModal')">
+  <!-- Accessibility Modal -->
+  <div id="accModal" class="modal" role="dialog" aria-modal="true">
     <div class="modal-box">
-      <button class="modal-close" type="button" onclick="closeModal('accStatementModal')">✕</button>
-      <h2 data-i18n="accStmtTitle">הצהרת נגישות</h2>
-      <p data-i18n="accStmtBody">אתר זה הונגש בהתאם לתקן הישראלי ת״י 5568 ברמה AA. לפניות בנושא נגישות: אבן גבירול 67, תל אביב.</p>
+      <button class="modal-close" type="button" onclick="closeModal('accModal')">✕</button>
+      <h3 class="section-title" style="font-size:2.2rem;" data-i18n="accTitle">נגישות</h3>
+      <div class="acc-btn-row">
+        <button class="acc-opt" type="button" onclick="document.body.classList.toggle('high-contrast')">ניגודיות גבוהה</button>
+        <button class="acc-opt" type="button" onclick="document.body.classList.toggle('large-text')">הגדלת טקסט</button>
+        <button class="acc-opt" type="button" onclick="document.body.classList.remove('high-contrast','large-text')">איפוס</button>
+      </div>
+      <p style="font-size:0.9rem; color:var(--muted);" data-i18n="accStmtBody">אתר זה הונגש בהתאם לתקן הישראלי ת"י 5568 ברמה AA.</p>
     </div>
   </div>
 
+  <!-- Characters -->
   <div id="charChef" class="char-actor"><img src="assets/chef.PNG" alt="Chef" onerror="this.parentElement.style.display='none';" /></div>
   <div id="charTeen" class="char-actor"><img src="assets/teen.PNG" alt="Teen" onerror="this.parentElement.style.display='none';" /></div>
   <div id="charWorker" class="char-actor">
@@ -410,153 +566,51 @@
   </div>
 
   <script>
+    // Hero Slideshow
     const slides = document.querySelectorAll('.hero-slide');
-    let slideIdx = 0;
-    setInterval(() => { slides[slideIdx].classList.remove('active'); slideIdx = (slideIdx + 1) % slides.length; slides[slideIdx].classList.add('active'); }, 4500);
+    let curSlide = 0;
+    setInterval(() => {
+      slides[curSlide].classList.remove('active');
+      curSlide = (curSlide + 1) % slides.length;
+      slides[curSlide].classList.add('active');
+    }, 5000);
 
-    const bites = [
-      'polygon(0% 0%, 62% 0%, 58% 22%, 75% 32%, 100% 25%, 100% 100%, 0% 100%)',
-      'polygon(0% 0%, 62% 0%, 58% 22%, 75% 32%, 100% 25%, 100% 100%, 40% 100%, 35% 75%, 15% 72%, 0% 80%)',
-      'polygon(35% 0%, 62% 0%, 58% 22%, 75% 32%, 100% 25%, 100% 100%, 40% 100%, 35% 75%, 15% 72%, 0% 80%, 0% 35%, 25% 28%)',
-      'polygon(35% 0%, 62% 0%, 58% 22%, 75% 32%, 100% 25%, 100% 65%, 72% 68%, 68% 85%, 80% 100%, 40% 100%, 35% 75%, 15% 72%, 0% 80%, 0% 35%, 25% 28%)',
-      'polygon(35% 0%, 62% 0%, 55% 28%, 50% 50%, 62% 72%, 80% 100%, 40% 100%, 35% 75%, 15% 72%, 0% 80%, 0% 35%, 25% 28%)',
-      'polygon(35% 15%, 62% 15%, 55% 45%, 60% 78%, 40% 85%, 30% 60%, 32% 32%)',
-      'polygon(40% 30%, 58% 30%, 56% 65%, 42% 65%)',
-      'polygon(50% 50%, 50% 50%, 50% 50%)'
-    ];
-    
-      }
-    }
-    function runBites() {
-      const el = document.getElementById('biteO'); if (!el) return;
-      el.style.color = '#C25E2A'; el.style.clipPath = 'none'; el.style.transform = 'scale(1)';
-      const delays = [0, 360, 720, 1080, 1440, 1750, 1910, 2070];
-      bites.forEach((p, i) => setTimeout(() => { el.style.clipPath = p; if (i % 2 === 0) spawnCrumbs(el, 3); }, 1600 + delays[i]));
-      setTimeout(() => { el.style.clipPath = 'none'; el.style.color = '#D99B26'; el.style.transform = 'scale(1.22)'; spawnCrumbs(el, 8); setTimeout(() => { el.style.transform = 'scale(1)'; }, 220); }, 3950);
-    }
-    window.addEventListener('DOMContentLoaded', runBites);
-
+    // Modals
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-    function closeOnOverlay(e, id) { if (e.target.id === id) closeModal(id); }
+    document.querySelectorAll('.modal').forEach(m => {
+      m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+    });
 
-    const accPanel = document.getElementById('accPanel');
-    document.getElementById('btnAccToggle').onclick = () => accPanel.classList.toggle('open');
-    document.getElementById('btnAccClose').onclick = () => accPanel.classList.remove('open');
-    let fontScale = 16;
-    function changeFontSize(d) { fontScale = Math.min(22, Math.max(13, fontScale + d * 1.5)); document.documentElement.style.fontSize = fontScale + 'px'; }
-    function toggleAccClass(cls) { document.body.classList.toggle(cls); }
-    function resetAcc() { fontScale = 16; document.documentElement.style.fontSize = '16px'; document.body.classList.remove('acc-high-contrast', 'acc-highlight-links', 'acc-readable-font', 'acc-pause-anim'); }
-
+    // i18n (4 Languages)
     const i18n = {
-      he: {
-        dir: 'rtl', label: 'עב', addr: 'אבן גבירול 67, תל אביב', accBtn: 'נגישות',
-        accMenuTitle: 'תפריט נגישות', accInc: 'הגדל טקסט +', accDec: 'הקטן טקסט -', accContrast: 'ניגודיות גבוהה', accLinks: 'הדגשת קישורים', accFont: 'גופן קריא', accPause: 'עצור אנימציות', accReset: 'איפוס הגדרות', accStmtLink: 'הצהרת נגישות (ת״י 5568)',
-        accStmtTitle: 'הצהרת נגישות', accStmtBody: 'אתר זה הונגש בהתאם לתקן הישראלי ת״י 5568 ברמה AA. לפניות בנושא נגישות: אבן גבירול 67, תל אביב.',
-        heroTagline: 'בשר מובחר שנטחן כל בוקר במקום, לחמניית בריוש טרייה ושיתופי פעולה עם השפים המובילים.',
-        orderBtn: 'להזמנת משלוחים', menuBtn: 'לצפייה בתפריט',
-        storyTitle: 'הסיפור שלנו', storyText: 'המוסד נולד מאהבה פשוטה להמבורגר אמיתי — קציצות בקר עסיסיות שנטחנות כל בוקר מנתחים מובחרים, לצד מנות דגל שנולדו בשיתוף פעולה עם שפים אורחים.',
-        chefsTitle: 'המבורגר שף ושיתופי פעולה', chefsLead: 'מנות החתימה שנוצרו במטבח של המוסד יחד עם השפים שלנו.',
-        c1Chef: 'שף יפתח קורן', c1Title: 'ארץ הפלאות', c1Desc: 'קציצת בקר עסיסית שנטחנת כל בוקר מנתחים מובחרים, עם הטוויסט הייחודי של שף יפתח קורן.',
-        c2Chef: 'שף דן יושע', c2Title: 'המבורגר של יושע', c2Desc: 'קציצת בקר עסיסית שנטחנת כל בוקר מנתחים מובחרים, בחתימת הטעמים של שף דן יושע.',
-        c3Chef: 'שף דן יושע', c3Title: 'המבורגר טראמפ', c3Desc: 'קציצת בקר עסיסית שנטחנת כל בוקר מנתחים מובחרים, טבעת בצל קריספית וטאץ׳ של שף דן יושע.',
-        c4Chef: 'שף עילי בקר', c4Title: 'אל צ׳אפו', c4Desc: 'קציצת בקר עסיסית שנטחנת כל בוקר מנתחים מובחרים, בנגיעה פיקנטית של שף עילי בקר.',
-        c5Chef: 'שף אביב סולימני', c5Title: 'צ׳יקן אמריקה', c5Desc: 'צ׳יקן קריספי אמריקאי בציפוי תערובת קורנפלקס מיוחדת מבית שף אביב סולימני.',
-        c6Chef: 'ספיישל המוסד', c6Title: 'סמאשבורגר', c6Desc: 'קציצת סמאש כפולה שנטחנת כל בוקר מנתחים מובחרים בלחמנייה רכה עם אורוגולה וצ׳דר.',
-        fabMenu: 'תפריט', menuTitle: 'תפריט HAMOSAD',
-        m1Title: 'המבורגר', m1Desc: 'קציצת בקר עסיסית בלחמנייה רכה עם רוטב איולי הבית',
-        m2Title: 'צ׳יזבורגר המוסד', m2Desc: 'קציצת בקר עסיסית עם איולי הבית, ארוגולה וצ׳דר',
-        m3Title: 'המבורגר האיטלקי', m3Desc: 'קציצת בקר 200 גר׳ עם מיונז, אורוגולה וריבת בצל',
-        m4Title: 'ארץ הפלאות (שף יפתח קורן)', m4Desc: 'קציצת בקר עסיסית שנטחנת כל בוקר מנתחים מובחרים',
-        m5Title: 'אל צ׳אפו (שף עילי בקר)', m5Desc: 'קציצת בקר עסיסית בנגיעה פיקנטית',
-        m6Title: 'המבורגר של יושע (שף דן יושע)', m6Desc: 'קציצת בקר עסיסית שנטחנת כל בוקר',
-        m7Title: 'המבורגר טראמפ (שף דן יושע)', m7Desc: 'קציצת בקר עסיסית עם טבעת בצל קריספית',
-        m8Title: 'סמאשבורגר כפול', m8Desc: 'קציצת סמאש כפולה בלחמנייה רכה עם אורוגולה',
-        m9Title: 'צ׳יזבורגר טבעוני', m9Desc: 'קציצת ביונד מיט עם גבינת צ׳דר טבעונית וירקות טריים'
-      },
-      en: {
-        dir: 'ltr', label: 'EN', addr: '67 Ibn Gabirol St, Tel Aviv', accBtn: 'Access',
-        accMenuTitle: 'Accessibility', accInc: 'Increase Text +', accDec: 'Decrease Text -', accContrast: 'High Contrast', accLinks: 'Highlight Links', accFont: 'Readable Font', accPause: 'Pause Animations', accReset: 'Reset Settings', accStmtLink: 'Accessibility Statement',
-        accStmtTitle: 'Accessibility Statement', accStmtBody: 'This site complies with Israeli Standard 5568 AA. For inquiries: 67 Ibn Gabirol St, Tel Aviv.',
-        heroTagline: 'Prime beef ground fresh every morning, soft brioche buns, and collaborations with leading chefs.',
-        orderBtn: 'Order Delivery', menuBtn: 'View Menu',
-        storyTitle: 'Our Story', storyText: 'HAMOSAD was born from a simple love for an honest burger—freshly ground prime beef alongside signature dishes created in collaboration with guest chefs.',
-        chefsTitle: 'Chef Burgers & Collaborations', chefsLead: 'Signature burgers crafted in the HAMOSAD kitchen together with our chefs.',
-        c1Chef: 'Chef Yiftah Koren', c1Title: 'Wonderland', c1Desc: 'Juicy beef patty ground fresh every morning with Chef Yiftah Koren’s signature twist.',
-        c2Chef: 'Chef Dan Yosha', c2Title: 'Yosha’s Burger', c2Desc: 'Juicy beef patty ground fresh every morning in Chef Dan Yosha’s signature style.',
-        c3Chef: 'Chef Dan Yosha', c3Title: 'Trump Burger', c3Desc: 'Juicy beef patty ground fresh every morning topped with a crispy onion ring by Chef Dan Yosha.',
-        c4Chef: 'Chef Ilay Becker', c4Title: 'El Chapo', c4Desc: 'Juicy beef patty ground fresh every morning with Chef Ilay Becker’s spicy touch.',
-        c5Chef: 'Chef Aviv Solimani', c5Title: 'Chicken America', c5Desc: 'American crispy chicken coated in a special cornflakes blend by Chef Aviv Solimani.',
-        c6Chef: 'HAMOSAD Special', c6Title: 'Smashburger', c6Desc: 'Double smash patty ground fresh every morning in a soft bun with arugula and cheddar.',
-        fabMenu: 'Menu', menuTitle: 'HAMOSAD Menu',
-        m1Title: 'Hamburger', m1Desc: 'Juicy beef patty in a soft bun with house aioli',
-        m2Title: 'HAMOSAD Cheeseburger', m2Desc: 'Juicy beef patty with house aioli, arugula & cheddar',
-        m3Title: 'Italian Burger', m3Desc: '200g beef patty with mayo, arugula & onion jam',
-        m4Title: 'Wonderland (Chef Yiftah Koren)', m4Desc: 'Juicy beef patty ground fresh every morning',
-        m5Title: 'El Chapo (Chef Ilay Becker)', m5Desc: 'Juicy beef patty with a spicy kick',
-        m6Title: 'Yosha’s Burger (Chef Dan Yosha)', m6Desc: 'Juicy beef patty ground fresh every morning',
-        m7Title: 'Trump Burger (Chef Dan Yosha)', m7Desc: 'Juicy beef patty with a crispy onion ring',
-        m8Title: 'Double Smashburger', m8Desc: 'Double smash patty in a soft bun with arugula',
-        m9Title: 'Vegan Cheeseburger', m9Desc: 'Beyond Meat patty with vegan cheddar & fresh veggies'
-      },
-      fr: {
-        dir: 'ltr', label: 'FR', addr: '67 rue Ibn Gabirol, Tel Aviv', accBtn: 'Accès',
-        accMenuTitle: 'Accessibilité', accInc: 'Agrandir +', accDec: 'Réduire -', accContrast: 'Contraste élevé', accLinks: 'Surligner liens', accFont: 'Police lisible', accPause: 'Arrêter anim.', accReset: 'Réinitialiser', accStmtLink: 'Déclaration d’accessibilité',
-        accStmtTitle: 'Déclaration d’accessibilité', accStmtBody: 'Ce site respecte la norme israélienne 5568 AA. Contact : 67 rue Ibn Gabirol, Tel Aviv.',
-        heroTagline: 'Bœuf d’exception haché chaque matin, brioche fraîche et collaborations avec des chefs.',
-        orderBtn: 'Commander', menuBtn: 'Voir le Menu',
-        storyTitle: 'Notre Histoire', storyText: 'HAMOSAD est né de l’amour du vrai burger et des créations imaginées avec des chefs invités.',
-        chefsTitle: 'Burgers de Chefs & Collabs', chefsLead: 'Nos créations signatures élaborées avec nos chefs.',
-        c1Chef: 'Chef Yiftah Koren', c1Title: 'Wonderland', c1Desc: 'Steak haché chaque matin avec la touche unique du chef Yiftah Koren.',
-        c2Chef: 'Chef Dan Yosha', c2Title: 'Burger de Yosha', c2Desc: 'Steak haché chaque matin signé par le chef Dan Yosha.',
-        c3Chef: 'Chef Dan Yosha', c3Title: 'Trump Burger', c3Desc: 'Steak haché chaque matin et rondelle d’oignon croustillante par le chef Dan Yosha.',
-        c4Chef: 'Chef Ilay Becker', c4Title: 'El Chapo', c4Desc: 'Steak haché chaque matin avec la touche épicée du chef Ilay Becker.',
-        c5Chef: 'Chef Aviv Solimani', c5Title: 'Chicken America', c5Desc: 'Poulet croustillant pané aux cornflakes par le chef Aviv Solimani.',
-        c6Chef: 'Spécial HAMOSAD', c6Title: 'Smashburger', c6Desc: 'Double smash steak dans un pain moelleux avec roquette et cheddar.',
-        fabMenu: 'Menu', menuTitle: 'Menu HAMOSAD',
-        m1Title: 'Hamburger', m1Desc: 'Steak juteux, pain moelleux et aïoli maison',
-        m2Title: 'Cheeseburger HAMOSAD', m2Desc: 'Steak juteux, aïoli maison, roquette et cheddar',
-        m3Title: 'Burger Italien', m3Desc: 'Steak 200g, mayo, roquette et confit d’oignon',
-        m4Title: 'Wonderland (Chef Yiftah Koren)', m4Desc: 'Steak haché chaque matin',
-        m5Title: 'El Chapo (Chef Ilay Becker)', m5Desc: 'Steak juteux épicé',
-        m6Title: 'Burger de Yosha (Chef Dan Yosha)', m6Desc: 'Steak haché chaque matin',
-        m7Title: 'Trump Burger (Chef Dan Yosha)', m7Desc: 'Steak juteux et rondelle d’oignon',
-        m8Title: 'Double Smashburger', m8Desc: 'Double smash steak et roquette',
-        m9Title: 'Cheeseburger Végan', m9Desc: 'Steak Beyond Meat et cheddar végan'
-      },
-      ar: {
-        dir: 'rtl', label: 'ع', addr: 'ابن غبيرول 67، تل أبيب', accBtn: 'إتاحة',
-        accMenuTitle: 'قائمة الإتاحة', accInc: 'تكبير النص +', accDec: 'تصغير النص -', accContrast: 'تباين عالٍ', accLinks: 'إبراز الروابط', accFont: 'خط واضح', accPause: 'إيقاف الحركة', accReset: 'إعادة ضبط', accStmtLink: 'بيان الإتاحة',
-        accStmtTitle: 'بيان الإتاحة', accStmtBody: 'هذا الموقع متاح وفق المعيار الإسرائيلي 5568 AA. للاستفسار: ابن غبيرول 67، تل أبيب.',
-        heroTagline: 'لحم فاخر يُفرم يومياً، خبز بريوش طازج وتعاون مع أبرز الطهاة.',
-        orderBtn: 'للطلب والتوصيل', menuBtn: 'عرض القائمة',
-        storyTitle: 'قصتنا', storyText: 'وُلد هاموساد من حب بسيط للبرغر الحقيقي وأطباق مميزة بالتعاون مع طهاة ضيوف.',
-        chefsTitle: 'برغر الشيف والتعاونات', chefsLead: 'أطباقنا المميزة التي تم ابتكارها بالتعاون مع طهاتنا.',
-        c1Chef: 'الشيف يفتاح كورين', c1Title: 'أرض العجائب', c1Desc: 'قطعة لحم عصارية تُفرم يومياً بلمسة الشيف يفتاح كورين.',
-        c2Chef: 'الشيف دان يوشع', c2Title: 'برغر يوشع', c2Desc: 'قطعة لحم عصارية تُفرم يومياً بتوقيع الشيف دان يوشع.',
-        c3Chef: 'الشيف دان يوشع', c3Title: 'برغر ترامب', c3Desc: 'قطعة لحم عصارية مع حلقة بصل مقرمشة بلمسة الشيف دان يوشع.',
-        c4Chef: 'الشيف عيلي بيكر', c4Title: 'إل تشابو', c4Desc: 'قطعة لحم عصارية بلمسة حارة من الشيف عيلي بيكر.',
-        c5Chef: 'الشيف أفيف سوليماني', c5Title: 'تشيكن أمريكا', c5Desc: 'دجاج مقرمش أمريكي بخلطة كورن فليكس خاصة من الشيف أفيف سوليماني.',
-        c6Chef: 'سبشال هاموساد', c6Title: 'سماش برغر', c6Desc: 'قطعة سماش مزدوجة في خبز طري مع جرجير وشيدر.',
-        fabMenu: 'القائمة', menuTitle: 'قائمة HAMOSAD',
-        m1Title: 'هامبرغر', m1Desc: 'قطعة لحم عصارية مع أيولي البيت',
-        m2Title: 'تشيز برغر هاموساد', m2Desc: 'قطعة لحم مع أيولي البيت وجرجير وشيدر',
-        m3Title: 'البرغر الإيطالي', m3Desc: 'قطعة لحم 200غ مع مايونيز وجرجير ومربى بصل',
-        m4Title: 'أرض العجائب (الشيف يفتاح كورين)', m4Desc: 'قطعة لحم عصارية تُفرم يومياً',
-        m5Title: 'إل تشابو (الشيف عيلي بيكر)', m5Desc: 'قطعة لحم عصارية بلمسة حارة',
-        m6Title: 'برغر يوشع (الشيف دان يوشع)', m6Desc: 'قطعة لحم عصارية تُفرم يومياً',
-        m7Title: 'برغر ترامب (الشيف دان يوشع)', m7Desc: 'قطعة لحم عصارية مع حلقة بصل مقرمشة',
-        m8Title: 'سماش برغر مزدوج', m8Desc: 'قطعة سماش مزدوجة مع جرجير',
-        m9Title: 'تشيز برغر نباتي', m9Desc: 'قطعة بيوند ميت مع جبن شيدر نباتي وخضار طازجة'
-      }
+      he: { dir:'rtl', label:'HE', address:'אבן גבירול 67, תל אביב', heroTagline:'בשר מובחר שנטחן כל בוקר במקום, לחמניות רכות ומנות שף שלא תמצאו בשום מקום אחר.', orderBtn:'להזמנת משלוחים', storyTitle:'הסיפור שלנו', storyText:'קציצות בקר עסיסיות שנטחנות כל בוקר מנתחים מובחרים, לצד שיתופי פעולה בלעדיים עם מיטב השפים בישראל — הכל במקום אחד באבן גבירול 67.', chefsTitle:'שיתופי פעולה עם שפים', chefsLead:'המנות המובילות מהתפריט שלנו בוולט, בחתימת השפים המוכשרים שלנו.', c1Chef:'שף יפתח קורן', c1Title:'ארץ הפלאות', c1Desc:'קציצת בקר מנתחים מובחרים, עם הטוויסט הייחודי של שף יפתח קורן.', c2Chef:'שף דן יושע', c2Title:'המבורגר של יושע', c2Desc:'קציצת בקר מנתחים מובחרים, בחתימת הטעמים של שף דן יושע.', c3Chef:'שף דן יושע', c3Title:'המבורגר טראמפ', c3Desc:'קציצת בקר מנתחים מובחרים, טבעת בצל קריספית וטאץ\' של שף דן יושע.', c4Chef:'שף עילי בקר', c4Title:'אל צ\'אפו', c4Desc:'המבורגר עז טעמים ברוח מקסיקנית בחתימת שף עילי בקר.', c5Chef:'שף אביב סולימני', c5Title:'צ\'יקן אמריקה', c5Desc:'כריך עוף פריך בסגנון אמריקאי עם רטבים מיוחדים של שף אביב סולימני.', c6Chef:'קלאסיקה של המוסד', c6Title:'סמאשבורגר', c6Desc:'בקר צרוב דק-קריספי על הפלנצ\'ה בלחמנייה רכה.', fabMenu:'תפריט', menuModalTitle:'התפריט המלא', clubLink:'מועדון והטבה 15%', accTitle:'נגישות', accStmtBody:'אתר זה הונגש בהתאם לתקן הישראלי ת"י 5568 ברמה AA.' },
+      en: { dir:'ltr', label:'EN', address:'67 Ibn Gabirol St, Tel Aviv', heroTagline:'Premium beef ground fresh every morning, soft buns, and signature chef collaborations.', orderBtn:'Order Delivery', storyTitle:'Our Story', storyText:'Juicy beef patties ground daily from prime cuts, alongside exclusive collaborations with Israel\'s top chefs — all at 67 Ibn Gabirol.', chefsTitle:'Chef Collaborations', chefsLead:'Our signature dishes from Wolt, crafted with top chefs.', c1Chef:'Chef Yiftach Koren', c1Title:'Wonderland', c1Desc:'Prime beef patty with Chef Yiftach Koren\'s unique twist.', c2Chef:'Chef Dan Yosha', c2Title:'Yosha\'s Burger', c2Desc:'Prime beef patty with Chef Dan Yosha\'s signature flavor profile.', c3Chef:'Chef Dan Yosha', c3Title:'Trump Burger', c3Desc:'Prime beef patty, crispy onion ring, and Chef Dan Yosha\'s touch.', c4Chef:'Chef Ilai Becker', c4Title:'El Chapo', c4Desc:'Bold Mexican-inspired burger by Chef Ilai Becker.', c5Chef:'Chef Aviv Solimani', c5Title:'Chicken America', c5Desc:'Crispy American-style chicken sandwich by Chef Aviv Solimani.', c6Chef:'HaMosad Classic', c6Title:'Smashburger', c6Desc:'Thin, crispy seared beef on a soft bun.', fabMenu:'Menu', menuModalTitle:'Full Menu', clubLink:'15% Off Club', accTitle:'Accessibility', accStmtBody:'This website complies with Israeli Accessibility Standard IS 5568 (AA).' },
+      ru: { dir:'ltr', label:'RU', address:'ул. Ибн Гвироль 67, Тель-Авив', heroTagline:'Отборная говядина свежего помола каждое утро, мягкие булочки и авторские бургеры от шефов.', orderBtn:'Заказать доставку', storyTitle:'Наша история', storyText:'Сочные котлеты из отборной говядины ежедневного помола и эксклюзивные коллаборации с лучшими шефами Израиля.', chefsTitle:'Коллаборации с шефами', chefsLead:'Наши хиты на Wolt, созданные вместе с шеф-поварами.', c1Chef:'Шеф Ифтах Корен', c1Title:'Страна чудес', c1Desc:'Бургер из отборной говядины в авторском исполнении Ифтаха Корена.', c2Chef:'Шеф Дан Йоша', c2Title:'Бургер Йоши', c2Desc:'Фирменный бургер от шефа Дана Йоши.', c3Chef:'Шеф Дан Йоша', c3Title:'Бургер Трамп', c3Desc:'Отборная говядина, хрустящее луковое кольцо от шефа Дана Йоши.', c4Chef:'Шеф Илай Бекер', c4Title:'Эль Чапо', c4Desc:'Яркий бургер в мексиканском стиле от шефа Илая Бекера.', c5Chef:'Шеф Авив Солимани', c5Title:'Чикен Америка', c5Desc:'Хрустящий куриный сэндвич от шефа Авива Солимани.', c6Chef:'Классика HaMosad', c6Title:'Смэшбургер', c6Desc:'Тонкая хрустящая котлета на мягкой булочке.', fabMenu:'Меню', menuModalTitle:'Полное меню', clubLink:'Скидка 15% в клубе', accTitle:'Доступность', accStmtBody:'Сайт соответствует израильскому стандарту доступности IS 5568 (AA).' },
+      ar: { dir:'rtl', label:'AR', address:'إبن غبيرول 67، تل أبيب', heroTagline:'لحم بقري فاخر يُطحن طازجاً كل صباح، خبز طري ووجبات شيف حصرية.', orderBtn:'اطلب التوصيل', storyTitle:'قصتنا', storyText:'قطع لحم عصيرية تُطحن يومياً من أجود القطعيات إلى جانب تعاونات حصرية مع أبرز الطهاة.', chefsTitle:'تعاونات مع الطهاة', chefsLead:'أبرز وجباتنا على وولت بتوقيع أفضل الطهاة.', c1Chef:'الشيف يفتاح كورن', c1Title:'بلاد العجائب', c1Desc:'برغر لحم فاخر بلمسة الشيف يفتاح كورن الخاصة.', c2Chef:'الشيف دان يوشع', c2Title:'برغر يوشع', c2Desc:'برغر لحم فاخر بنكهة الشيف دان يوشع المميزة.', c3Chef:'الشيف دان يوشع', c3Title:'برغر ترامب', c3Desc:'برغر لحم فاخر مع حلقة بصل مقرمشة بلمسة الشيف دان يوشع.', c4Chef:'الشيف عيلي بيكر', c4Title:'إل تشابو', c4Desc:'برغر جريء بطابع مكسيكي بتوقيع الشيف عيلي بيكر.', c5Chef:'الشيف أفيف سوليماني', c5Title:'تشيكن أمريكا', c5Desc:'ساندويتش دجاج مقرمش على الطريقة الأمريكية من الشيف أفيف سوليماني.', c6Chef:'كلاسيك هموساد', c6Title:'سماش برغر', c6Desc:'لحم بقري محمر ومقرمش في خبز طري.', fabMenu:'القائمة', menuModalTitle:'القائمة الكاملة', clubLink:'خصم 15% للنادي', accTitle:'إمكانية الوصول', accStmtBody:'هذا الموقع متوافق مع المعيار الإسرائيلي IS 5568 بمستوى AA.' }
     };
+
     function toggleLangMenu() { document.getElementById('langMenu').classList.toggle('open'); }
     function setLang(c) {
-      const t = i18n[c]; document.documentElement.dir = t.dir; document.documentElement.lang = c;
+      const t = i18n[c];
+      document.documentElement.lang = c;
+      document.documentElement.dir = t.dir;
       document.getElementById('fabLang').textContent = t.label;
-      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (t[k]) el.textContent = t[k]; });
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (t[k]) el.textContent = t[k];
+      });
       document.getElementById('langMenu').classList.remove('open');
     }
+
+    // Logo Bite Easter Egg
+    function runBites() {
+      const logo = document.querySelector('.hero-logo');
+      logo.style.transform = 'scale(0.95)';
+      setTimeout(() => { logo.style.transform = ''; }, 180);
+    }
+
+    // Character Effects
     function showBubble(parent, text, ms = 1800) {
       let b = parent.querySelector('.char-bubble');
       if (!b) { b = document.createElement('div'); b.className = 'char-bubble'; parent.appendChild(b); }
@@ -580,6 +634,18 @@
       }
     }
 
+    function spawnCrumbs(el, count = 5) {
+      const r = el.getBoundingClientRect();
+      for (let i = 0; i < count; i++) {
+        const c = document.createElement('span');
+        c.className = 'crumb';
+        c.style.left = (r.left + r.width * (0.35 + Math.random() * 0.35)) + 'px';
+        c.style.top = (r.top + r.height * (0.35 + Math.random() * 0.15)) + 'px';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 950);
+      }
+    }
+
     function runChef() {
       const el = document.getElementById('charChef');
       if (!el || el.style.display === 'none') return;
@@ -587,7 +653,6 @@
       el.classList.add('walking');
       requestAnimationFrame(() => el.classList.add('show'));
 
-      // עצירה ושלוק מהקפה
       setTimeout(() => {
         el.classList.remove('walking');
         el.classList.add('sipping');
@@ -595,7 +660,6 @@
         spawnSteam(el);
       }, 2200);
 
-      // הליכה חזרה החוצה
       setTimeout(() => {
         el.classList.remove('sipping');
         el.classList.add('walking');
@@ -612,7 +676,6 @@
       el.classList.add('walking');
       requestAnimationFrame(() => el.classList.add('show'));
 
-      // 3 ביסים עם פירורים
       [2300, 3200, 4100].forEach((t, idx) => {
         setTimeout(() => {
           el.classList.remove('walking');
@@ -624,7 +687,6 @@
         }, t);
       });
 
-      // מסתובב והולך החוצה
       setTimeout(() => {
         el.classList.remove('biting');
         el.classList.add('flip', 'walking');
@@ -642,7 +704,6 @@
       let top = -380;
       el.style.top = top + 'px';
 
-      // ירידה בסנפלינג עם חיוך
       const drop = setInterval(() => {
         top += 16;
         if (top >= 0) {
@@ -653,7 +714,6 @@
         el.style.top = top + 'px';
       }, 28);
 
-      // עלייה בקושי עם רעידות ודאגה
       setTimeout(() => {
         el.classList.remove('swinging');
         el.classList.add('struggling');
@@ -675,7 +735,7 @@
       setTimeout(runTeen, 9000);
       setTimeout(runWorker, 18000);
     }
-    setTimeout(startCharacterCycle, 4000);
+    setTimeout(startCharacterCycle, 3500);
     setInterval(startCharacterCycle, 45000);
   </script>
 </body>
