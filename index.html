@@ -163,19 +163,64 @@
     .menu-item { border-bottom: 1px dashed var(--border-soft); padding: 12px 0; display: flex; justify-content: space-between; gap: 12px; }
     .menu-item:last-child { border-bottom: none; }
     .menu-price { font-weight: 800; color: var(--accent-orange); white-space: nowrap; }
-
     .char-actor { position: fixed; z-index: 850; pointer-events: none; display: none; }
     .char-actor img { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 16px rgba(43, 38, 35, 0.22)); }
-    #charChef { bottom: 0; right: -240px; width: 160px; transition: right 1.1s ease-out; }
-    #charChef.show { right: 20px; }
-    #charTeen { bottom: 0; left: -240px; width: 155px; transition: left 1.1s ease-out, transform 0.4s ease; }
-    #charTeen.show { left: 24px; }
-    #charTeen.flip { transform: scaleX(-1); }
-    #charWorker { top: -360px; left: 50%; transform: translateX(-50%); width: 190px; pointer-events: auto; text-align: center; transition: top 0.2s linear; }
-    .worker-rope { width: 3px; height: 160px; background: repeating-linear-gradient(180deg, #5C4328 0 6px, #8C6A42 6px 12px); margin: -160px auto 0; }
-    .worker-link { display: inline-block; cursor: pointer; text-decoration: none; }
 
-    @media (max-width: 600px) {
+    @keyframes walkBob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    @keyframes sipCoffee {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      35%, 65% { transform: rotate(-10deg) translateY(-4px); }
+    }
+    @keyframes biteChomp {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      40% { transform: scale(1.06, 0.94) rotate(3deg); }
+    }
+    @keyframes workerSwing {
+      0%, 100% { transform: translateX(-50%) rotate(-3deg); }
+      50% { transform: translateX(-50%) rotate(3deg); }
+    }
+    @keyframes workerStruggle {
+      0%, 100% { transform: translateX(-52%) rotate(-4deg); }
+      25% { transform: translateX(-48%) rotate(4deg); }
+      50% { transform: translateX(-51%) rotate(-3deg); }
+      75% { transform: translateX(-49%) rotate(3deg); }
+    }
+    @keyframes steamRise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0.9; }
+      100% { transform: translateY(-35px) scale(1.4); opacity: 0; }
+    }
+
+    #charChef { bottom: 0; right: -240px; width: 160px; transition: right 2.2s linear; }
+    #charChef.show { right: 24px; }
+    #charChef.walking img { animation: walkBob 0.35s ease-in-out infinite; }
+    #charChef.sipping img { animation: sipCoffee 1.8s ease-in-out; }
+
+    #charTeen { bottom: 0; left: -240px; width: 155px; transition: left 2.2s linear; }
+    #charTeen.show { left: 24px; }
+    #charTeen.walking img { animation: walkBob 0.35s ease-in-out infinite; }
+    #charTeen.biting img { animation: biteChomp 0.35s ease-in-out; }
+    #charTeen.flip { transform: scaleX(-1); }
+
+    #charWorker { top: -380px; left: 50%; transform: translateX(-50%); width: 190px; pointer-events: auto; text-align: center; transform-origin: top center; }
+    #charWorker.swinging { animation: workerSwing 1.8s ease-in-out infinite; }
+    #charWorker.struggling { animation: workerStruggle 0.25s linear infinite; }
+    .worker-rope { width: 3px; height: 180px; background: repeating-linear-gradient(180deg, #5C4328 0 6px, #8C6A42 6px 12px); margin: -180px auto 0; }
+    .worker-link { display: inline-block; cursor: pointer; text-decoration: none; position: relative; }
+
+    .char-bubble {
+      position: absolute; top: -28px; left: 50%; transform: translateX(-50%);
+      background: #F7F1E3; border: 2px solid #D99B26; border-radius: 999px;
+      padding: 2px 10px; font-size: 1.15rem; box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      opacity: 0; transition: opacity 0.25s ease; white-space: nowrap;
+    }
+    .char-bubble.visible { opacity: 1; }
+    .steam-dot {
+      position: fixed; font-size: 1.1rem; pointer-events: none; z-index: 2000;
+      animation: steamRise 1.2s ease-out forwards;
+    }
       #charChef { width: 120px; } #charTeen { width: 115px; } #charWorker { width: 150px; }
     }
   </style>
@@ -379,14 +424,7 @@
       'polygon(40% 30%, 58% 30%, 56% 65%, 42% 65%)',
       'polygon(50% 50%, 50% 50%, 50% 50%)'
     ];
-    function spawnCrumbs(el, count = 6) {
-      const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      for (let i = 0; i < count; i++) {
-        const c = document.createElement('span');
-        c.className = 'crumb-particle'; c.style.left = cx + 'px'; c.style.top = cy + 'px';
-        c.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
-        c.style.setProperty('--dy', (Math.random() * 80 - 20) + 'px');
-        document.body.appendChild(c); setTimeout(() => c.remove(), 750);
+    
       }
     }
     function runBites() {
@@ -519,27 +557,126 @@
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (t[k]) el.textContent = t[k]; });
       document.getElementById('langMenu').classList.remove('open');
     }
+    function showBubble(parent, text, ms = 1800) {
+      let b = parent.querySelector('.char-bubble');
+      if (!b) { b = document.createElement('div'); b.className = 'char-bubble'; parent.appendChild(b); }
+      b.textContent = text;
+      b.classList.add('visible');
+      if (ms > 0) setTimeout(() => b.classList.remove('visible'), ms);
+    }
+
+    function spawnSteam(el) {
+      const r = el.getBoundingClientRect();
+      for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+          const s = document.createElement('span');
+          s.className = 'steam-dot';
+          s.textContent = '♨️';
+          s.style.left = (r.left + r.width * 0.45 + (Math.random() * 20 - 10)) + 'px';
+          s.style.top = (r.top + r.height * 0.25) + 'px';
+          document.body.appendChild(s);
+          setTimeout(() => s.remove(), 1250);
+        }, i * 320);
+      }
+    }
 
     function runChef() {
-      const el = document.getElementById('charChef'); if (!el || el.style.display === 'none') return;
-      el.style.display = 'block'; requestAnimationFrame(() => el.classList.add('show'));
-      setTimeout(() => { el.classList.remove('show'); setTimeout(() => { el.style.display = 'none'; }, 1100); }, 6000);
+      const el = document.getElementById('charChef');
+      if (!el || el.style.display === 'none') return;
+      el.style.display = 'block';
+      el.classList.add('walking');
+      requestAnimationFrame(() => el.classList.add('show'));
+
+      // עצירה ושלוק מהקפה
+      setTimeout(() => {
+        el.classList.remove('walking');
+        el.classList.add('sipping');
+        showBubble(el, '☕', 2000);
+        spawnSteam(el);
+      }, 2200);
+
+      // הליכה חזרה החוצה
+      setTimeout(() => {
+        el.classList.remove('sipping');
+        el.classList.add('walking');
+        el.classList.remove('show');
+        setTimeout(() => { el.classList.remove('walking'); el.style.display = 'none'; }, 2300);
+      }, 5000);
     }
+
     function runTeen() {
-      const el = document.getElementById('charTeen'); if (!el || el.style.display === 'none') return;
-      el.style.display = 'block'; el.classList.remove('flip'); requestAnimationFrame(() => el.classList.add('show'));
-      const ct = setInterval(() => spawnCrumbs(el, 2), 650);
-      setTimeout(() => { clearInterval(ct); el.classList.add('flip'); setTimeout(() => { el.classList.remove('show'); setTimeout(() => { el.style.display = 'none'; el.classList.remove('flip'); }, 1100); }, 450); }, 3500);
+      const el = document.getElementById('charTeen');
+      if (!el || el.style.display === 'none') return;
+      el.style.display = 'block';
+      el.classList.remove('flip');
+      el.classList.add('walking');
+      requestAnimationFrame(() => el.classList.add('show'));
+
+      // 3 ביסים עם פירורים
+      [2300, 3200, 4100].forEach((t, idx) => {
+        setTimeout(() => {
+          el.classList.remove('walking');
+          el.classList.remove('biting');
+          void el.offsetWidth;
+          el.classList.add('biting');
+          spawnCrumbs(el, 5);
+          showBubble(el, idx === 2 ? '😋' : '🍔', 700);
+        }, t);
+      });
+
+      // מסתובב והולך החוצה
+      setTimeout(() => {
+        el.classList.remove('biting');
+        el.classList.add('flip', 'walking');
+        el.classList.remove('show');
+        setTimeout(() => { el.classList.remove('walking', 'flip'); el.style.display = 'none'; }, 2300);
+      }, 5200);
     }
+
     function runWorker() {
-      const el = document.getElementById('charWorker'); if (!el || el.style.display === 'none') return;
-      el.style.display = 'block'; let top = -360; el.style.top = top + 'px';
-      const drop = setInterval(() => { top += 18; if (top >= 0) { top = 0; clearInterval(drop); } el.style.top = top + 'px'; }, 28);
-      setTimeout(() => { const haul = setInterval(() => { top -= (6 + Math.random() * 4); el.style.top = top + 'px'; if (top <= -360) { clearInterval(haul); el.style.display = 'none'; } }, 65); }, 7500);
+      const el = document.getElementById('charWorker');
+      if (!el || el.style.display === 'none') return;
+      el.style.display = 'block';
+      el.classList.remove('struggling');
+      el.classList.add('swinging');
+      let top = -380;
+      el.style.top = top + 'px';
+
+      // ירידה בסנפלינג עם חיוך
+      const drop = setInterval(() => {
+        top += 16;
+        if (top >= 0) {
+          top = 0;
+          clearInterval(drop);
+          showBubble(el, '😊', 2600);
+        }
+        el.style.top = top + 'px';
+      }, 28);
+
+      // עלייה בקושי עם רעידות ודאגה
+      setTimeout(() => {
+        el.classList.remove('swinging');
+        el.classList.add('struggling');
+        showBubble(el, '😰💦', 4000);
+        const haul = setInterval(() => {
+          top -= (Math.random() < 0.35 ? -2 : 5 + Math.random() * 4);
+          if (top <= -380) {
+            clearInterval(haul);
+            el.classList.remove('struggling');
+            el.style.display = 'none';
+          }
+          el.style.top = top + 'px';
+        }, 70);
+      }, 6500);
     }
-    function startCharacterCycle() { runChef(); setTimeout(runTeen, 30000); setTimeout(runWorker, 60000); }
-    setTimeout(startCharacterCycle, 10000);
-    setInterval(startCharacterCycle, 180000);
+
+    function startCharacterCycle() {
+      runChef();
+      setTimeout(runTeen, 9000);
+      setTimeout(runWorker, 18000);
+    }
+    setTimeout(startCharacterCycle, 4000);
+    setInterval(startCharacterCycle, 45000);
   </script>
 </body>
 </html>
