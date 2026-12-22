@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HAMOSAD burger by chef | אבן גבירול 67, תל אביב</title>
-  <  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Oswald:wght@500;600;700&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
@@ -23,9 +23,8 @@
     body {
       background-color: var(--bg-parchment);
       color: var(--text-espresso);
-      font-family: 'Amatic SC', 'Rubik', sans-serif;
-      line-height: 1.4;
-      font-size: 1.5rem
+      font-family: 'Rubik', sans-serif;
+      line-height: 1.6;
       overflow-x: hidden;
     }
 
@@ -65,7 +64,7 @@
       background: var(--bg-card); color: var(--text-espresso);
       border: 1.5px solid var(--border-soft); border-radius: 999px;
       padding: 6px 12px; font-size: 0.8rem; font-weight: 700;
-      cursor: pointer; font-family: 'Anka CLM', sans-serif;
+      cursor: pointer; font-family: 'Rubik', sans-serif;
       transition: all 0.2s ease; flex-shrink: 0;
     }
     .btn-acc-top svg { width: 16px; height: 16px; stroke: var(--accent-orange); fill: none; }
@@ -76,9 +75,9 @@
     .acc-panel.open { display: block; }
     .acc-panel h3 { font-size: 1rem; margin-bottom: 12px; color: var(--accent-orange); display: flex; justify-content: space-between; align-items: center; }
     .acc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .acc-btn { background: var(--bg-parchment); border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px; font-size: 0.82rem; font-weight: 600; color: var(--text-espresso); cursor: pointer; font-family: 'Anka CLM', sans-serif; }
+    .acc-btn { background: var(--bg-parchment); border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px; font-size: 0.82rem; font-weight: 600; color: var(--text-espresso); cursor: pointer; font-family: 'Rubik', sans-serif; }
     .acc-btn-full { grid-column: span 2; }
-    .acc-statement-link { display: block; margin-top: 10px; text-align: center; font-size: 0.8rem; color: var(--accent-orange); text-decoration: underline; cursor: pointer; background: none; border: none; width: 100%; font-family: 'Anka CLM', sans-serif; }
+    .acc-statement-link { display: block; margin-top: 10px; text-align: center; font-size: 0.8rem; color: var(--accent-orange); text-decoration: underline; cursor: pointer; background: none; border: none; width: 100%; font-family: 'Rubik', sans-serif; }
 
     /* Hero */
     .hero { position: relative; min-height: 78vh; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; background: #1d1917; padding: 40px 20px; }
@@ -90,16 +89,24 @@
     #biteO { display: inline-block; color: var(--accent-orange); transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.1s; will-change: clip-path, transform; }
     .crumb-particle { position: fixed; width: 7px; height: 7px; background: var(--accent-mustard); border-radius: 50%; pointer-events: none; z-index: 2000; animation: crumbFly 0.7s ease-out forwards; }
     @keyframes crumbFly { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; } }
-    .hero-sub { font-family: 'Amatic SC', cursive; font-size: clamp(1.9rem, 4vw, 2.8rem); color: var(--accent-mustard); letter-spacing: 2px; margin-top: 4px; }
-    .hero-tagline { font-size: clamp(1.05rem, 2.2vw, 1.3rem); margin: 18px auto 28px; max-width: 560px; color: #EFE6D2; }
+    .hero-sub { font-family: 'Amatic SC', cursive; font-size: clamp(2rem, 4.5vw, 3rem); color: var(--accent-mustard); letter-spacing: 2px; margin-top: 4px; }
+    .hero-tagline { font-size: clamp(1rem, 2.2vw, 1.2rem); margin: 18px auto 28px; max-width: 560px; color: #EFE6D2; }
     .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .btn-primary { background: var(--accent-mustard); color: var(--text-espresso); border: none; border-radius: 999px; padding: 14px 30px; font-size: 1.05rem; font-weight: 800; cursor: pointer; font-family: 'Anka CLM', sans-serif; }
-    .btn-secondary { background: transparent; color: #F7F1E3; border: 2px solid #F7F1E3; border-radius: 999px; padding: 12px 26px; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: 'Anka CLM', sans-serif; }
+    .btn-primary { background: var(--accent-mustard); color: var(--text-espresso); border: none; border-radius: 999px; padding: 14px 30px; font-size: 1rem; font-weight: 800; cursor: pointer; font-family: 'Rubik', sans-serif; }
+    .btn-secondary { background: transparent; color: #F7F1E3; border: 2px solid #F7F1E3; border-radius: 999px; padding: 12px 26px; font-size: 0.98rem; font-weight: 700; cursor: pointer; font-family: 'Rubik', sans-serif; }
 
     /* Sections */
     section { max-width: 1120px; margin: 0 auto; padding: 56px 20px; }
-    .section-title { font-family: 'Oswald', 'Anka CLM', sans-serif; font-size: clamp(2rem, 4vw, 2.8rem); color: var(--accent-orange); text-align: center; margin-bottom: 12px; }
-    .section-lead { text-align: center; max-width: 680px; margin: 0 auto 30px; color: var(--text-muted); font-size: 1.08rem; }
+    .section-title {
+      font-family: 'Amatic SC', 'Rubik', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 4rem);
+      letter-spacing: 1px;
+      color: var(--accent-orange);
+      text-align: center;
+      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+    .section-lead { text-align: center; max-width: 680px; margin: 0 auto 30px; color: var(--text-muted); font-size: 1.02rem; }
 
     .story-banner {
       width: 100%; max-height: 360px; object-fit: cover; border-radius: 18px;
@@ -115,24 +122,42 @@
     .chef-card:hover { transform: translateY(-4px); }
     .chef-img { width: 100%; height: 200px; object-fit: cover; display: block; }
     .chef-body { padding: 18px; }
-    .chef-card h3 { font-size: 1.25rem; color: var(--accent-orange); margin-bottom: 6px; }
-    .chef-card p { color: var(--text-muted); font-size: 0.95rem; }
+    .chef-badge {
+      display: inline-block;
+      background: rgba(217, 155, 38, 0.18);
+      color: var(--accent-orange);
+      border: 1px solid rgba(194, 94, 42, 0.35);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .chef-card h3 {
+      font-family: 'Amatic SC', 'Rubik', sans-serif;
+      font-size: 2.1rem;
+      color: var(--accent-orange);
+      margin-bottom: 4px;
+      line-height: 1.1;
+    }
+    .chef-card p { color: var(--text-muted); font-size: 0.92rem; }
+    .chef-price { display: block; margin-top: 10px; font-weight: 800; color: var(--text-espresso); font-size: 0.98rem; }
 
     footer { background: #2B2623; color: #EFE6D2; text-align: center; padding: 36px 20px; border-top: 4px solid var(--accent-mustard); }
     footer .footer-brand { font-family: 'Oswald', sans-serif; font-size: 1.8rem; color: var(--accent-mustard); letter-spacing: 2px; }
     footer p { margin-top: 6px; font-size: 0.95rem; opacity: 0.9; }
 
-    .fab-menu { position: fixed; bottom: 20px; right: 20px; z-index: 950; background: var(--accent-orange); color: #fff; border: none; border-radius: 999px; padding: 13px 22px; font-weight: 800; font-size: 0.95rem; cursor: pointer; box-shadow: 0 8px 22px rgba(194, 94, 42, 0.45); font-family: 'Anka CLM', sans-serif; }
-    .fab-lang { position: fixed; bottom: 20px; left: 20px; z-index: 950; background: var(--bg-card); color: var(--text-espresso); border: 2px solid var(--border-soft); border-radius: 999px; padding: 10px 16px; font-weight: 700; font-size: 0.9rem; cursor: pointer; font-family: 'Anka CLM', sans-serif; }
+    .fab-menu { position: fixed; bottom: 20px; right: 20px; z-index: 950; background: var(--accent-orange); color: #fff; border: none; border-radius: 999px; padding: 13px 22px; font-weight: 800; font-size: 0.95rem; cursor: pointer; box-shadow: 0 8px 22px rgba(194, 94, 42, 0.45); font-family: 'Rubik', sans-serif; }
+    .fab-lang { position: fixed; bottom: 20px; left: 20px; z-index: 950; background: var(--bg-card); color: var(--text-espresso); border: 2px solid var(--border-soft); border-radius: 999px; padding: 10px 16px; font-weight: 700; font-size: 0.9rem; cursor: pointer; font-family: 'Rubik', sans-serif; }
     .lang-menu { display: none; position: fixed; bottom: 70px; left: 20px; z-index: 951; background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-soft); }
     .lang-menu.open { display: block; }
-    .lang-menu button { display: block; width: 100%; padding: 10px 18px; border: none; background: transparent; text-align: start; cursor: pointer; font-weight: 600; color: var(--text-espresso); font-family: 'Anka CLM', sans-serif; }
+    .lang-menu button { display: block; width: 100%; padding: 10px 18px; border: none; background: transparent; text-align: start; cursor: pointer; font-weight: 600; color: var(--text-espresso); font-family: 'Rubik', sans-serif; }
 
     .modal-overlay { display: none; position: fixed; inset: 0; z-index: 1500; background: rgba(29, 25, 23, 0.72); align-items: center; justify-content: center; padding: 16px; }
     .modal-overlay.open { display: flex; }
     .modal-box { background: var(--bg-card); color: var(--text-espresso); border: 2px solid var(--border-soft); border-radius: 20px; max-width: 560px; width: 100%; max-height: 86vh; overflow-y: auto; padding: 26px; position: relative; box-shadow: var(--shadow-soft); }
     .modal-close { position: absolute; top: 14px; left: 14px; background: var(--bg-parchment); border: 1px solid var(--border-soft); border-radius: 50%; width: 34px; height: 34px; font-size: 1.1rem; font-weight: bold; cursor: pointer; }
-    .modal-box h2 { font-family: 'Oswald', 'Anka CLM', sans-serif; color: var(--accent-orange); margin-bottom: 16px; font-size: 1.7rem; }
+    .modal-box h2 { font-family: 'Amatic SC', 'Rubik', sans-serif; color: var(--accent-orange); margin-bottom: 16px; font-size: 2.6rem; line-height: 1.1; }
     .delivery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .delivery-btn { display: flex; align-items: center; justify-content: center; padding: 16px; border-radius: 14px; border: 2px solid var(--border-soft); background: #fff; color: var(--text-espresso); font-weight: 800; text-decoration: none; }
     .menu-item { border-bottom: 1px dashed var(--border-soft); padding: 12px 0; display: flex; justify-content: space-between; gap: 12px; }
@@ -206,7 +231,7 @@
     <div class="hero-content">
       <h1 class="hero-logo" onclick="runBites()" title="HAMOSAD">HAM<span id="biteO">O</span>SAD</h1>
       <div class="hero-sub">burger by chef</div>
-      <p class="hero-tagline" data-i18n="heroTagline">בשר מובחר, לחמניית בריוש טרייה ורטבי שף שמיוצרים כל בוקר במקום — חוויית המבורגר קלאסית בלב תל אביב.</p>
+      <p class="hero-tagline" data-i18n="heroTagline">בשר מובחר שנטחן כל בוקר במקום, לחמניית בריוש טרייה ושיתופי פעולה עם השפים המובילים.</p>
       <div class="cta-row">
         <button class="btn-primary" type="button" onclick="openModal('deliveryModal')" data-i18n="orderBtn">להזמנת משלוחים</button>
         <button class="btn-secondary" type="button" onclick="openModal('menuModal')" data-i18n="menuBtn">לצפייה בתפריט</button>
@@ -216,37 +241,67 @@
 
   <section id="story">
     <h2 class="section-title" data-i18n="storyTitle">הסיפור שלנו</h2>
-    <p class="section-lead" data-i18n="storyText">המוסד נולד מאהבה פשוטה להמבורגר אמיתי, כזה שלא מתפשר על איכות הבשר, על הטריות של הלחמנייה או על הקראנץ׳ של הצ׳יפס. אנחנו מאמינים בדיוק, בחום ובחוויית שירות שמרגישה כמו בית.</p>
+    <p class="section-lead" data-i18n="storyText">המוסד נולד מאהבה פשוטה להמבורגר אמיתי — קציצות בקר עסיסיות שנטחנות כל בוקר מנתחים מובחרים, לצד מנות דגל שנולדו בשיתוף פעולה עם שפים אורחים.</p>
     <img class="story-banner" src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=1200&q=80" alt="HAMOSAD Burger" />
   </section>
 
   <section id="chefs">
-    <h2 class="section-title" data-i18n="chefsTitle">המיוחדים של השף</h2>
-    <p class="section-lead" data-i18n="chefsLead">שישה המבורגרי חתימה שנבנו בקפידה במטבח של המוסד.</p>
+    <h2 class="section-title" data-i18n="chefsTitle">המבורגר שף ושיתופי פעולה</h2>
+    <p class="section-lead" data-i18n="chefsLead">מנות החתימה שנוצרו במטבח של המוסד יחד עם השפים שלנו.</p>
     <div class="chefs-grid">
       <div class="chef-card">
-        <img class="chef-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Classic" />
-        <div class="chef-body"><h3 data-i18n="c1Title">קלאסיק המוסד</h3><p data-i18n="c1Desc">קציצת 200 גרם, איולי הבית, חסה פריכה, עגבנייה, בצל סגול ומלפפון חמוץ ביתי.</p></div>
+        <img class="chef-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="ארץ הפלאות" />
+        <div class="chef-body">
+          <span class="chef-badge" data-i18n="c1Chef">שף יפתח קורן</span>
+          <h3 data-i18n="c1Title">ארץ הפלאות</h3>
+          <p data-i18n="c1Desc">קציצת בקר עסיסית שנטחנת כל בוקר מנתחים מובחרים, עם הטוויסט הייחודי של שף יפתח קורן.</p>
+          <span class="chef-price">₪62.00</span>
+        </div>
       </div>
       <div class="chef-card">
-        <img class="chef-img" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80" alt="Smash Cheddar" />
-        <div class="chef-body"><h3 data-i18n="c2Title">דאבל סמאש צ׳דר</h3><p data-i18n="c2Desc">שתי קציצות סמאש צרובות, צ׳דר כפול, ריבת בצל וחרדל דבש בלחמניית בריוש.</p></div>
+        <img class="chef-img" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80" alt="המבורגר של יושע" />
+        <div class="chef-body">
+          <span class="chef-badge" data-i18n="c2Chef">שף דן יושע</span>
+          <h3 data-i18n="c2Title">המבורגר של יושע</h3>
+          <p data-i18n="c2Desc">קציצת בקר עסיסית שנטחנת כל בוקר מנתחים מובחרים, בחתימת הטעמים של שף דן יושע.</p>
+          <span class="chef-price">₪60.00</span>
+        </div>
       </div>
       <div class="chef-card">
-        <img class="chef-img" src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=700&q=80" alt="Garlic Chili Confit" />
-        <div class="chef-body"><h3 data-i18n="c3Title">קונפי שום וצ׳ילי</h3><p data-i18n="c3Desc">קציצה עסיסית בציפוי קונפי שום וצ׳ילי עדין, ארוגולה ואיולי מעושן.</p></div>
+        <img class="chef-img" src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=700&q=80" alt="המבורגר טראמפ" />
+        <div class="chef-body">
+          <span class="chef-badge" data-i18n="c3Chef">שף דן יושע</span>
+          <h3 data-i18n="c3Title">המבורגר טראמפ</h3>
+          <p data-i18n="c3Desc">קציצת בקר עסיסית שנטחנת כל בוקר מנתחים מובחרים, טבעת בצל קריספית וטאץ׳ של שף דן יושע.</p>
+          <span class="chef-price">₪62.00</span>
+        </div>
       </div>
       <div class="chef-card">
-        <img class="chef-img" src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=700&q=80" alt="Chive Pesto" />
-        <div class="chef-body"><h3 data-i18n="c4Title">פסטו עירית</h3><p data-i18n="c4Desc">נגיעות פסטו עירית רענן, גבינת עזים מותכת ובצל מקורמל.</p></div>
+        <img class="chef-img" src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=700&q=80" alt="אל צ'אפו" />
+        <div class="chef-body">
+          <span class="chef-badge" data-i18n="c4Chef">שף עילי בקר</span>
+          <h3 data-i18n="c4Title">אל צ׳אפו</h3>
+          <p data-i18n="c4Desc">קציצת בקר עסיסית שנטחנת כל בוקר מנתחים מובחרים, בנגיעה פיקנטית של שף עילי בקר.</p>
+          <span class="chef-price">₪62.00</span>
+        </div>
       </div>
       <div class="chef-card">
-        <img class="chef-img" src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=700&q=80" alt="Mushroom Rose" />
-        <div class="chef-body"><h3 data-i18n="c5Title">רוזה פטריות</h3><p data-i18n="c5Desc">רוטב רוזה פטריות קרמי ועשיר מעל קציצה צלויה על הגריל ופרמזן.</p></div>
+        <img class="chef-img" src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=700&q=80" alt="צ'יקן אמריקה" />
+        <div class="chef-body">
+          <span class="chef-badge" data-i18n="c5Chef">שף אביב סולימני</span>
+          <h3 data-i18n="c5Title">צ׳יקן אמריקה</h3>
+          <p data-i18n="c5Desc">צ׳יקן קריספי אמריקאי בציפוי תערובת קורנפלקס מיוחדת מבית שף אביב סולימני.</p>
+          <span class="chef-price">₪74.00 (ארוחה)</span>
+        </div>
       </div>
       <div class="chef-card">
-        <img class="chef-img" src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=700&q=80" alt="Whiskey Aioli" />
-        <div class="chef-body"><h3 data-i18n="c6Title">איולי וויסקי</h3><p data-i18n="c6Desc">איולי וויסקי מעושן, בצל קריספי וחמוצי הבית בלחמנייה קלויה.</p></div>
+        <img class="chef-img" src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=700&q=80" alt="סמאשבורגר המוסד" />
+        <div class="chef-body">
+          <span class="chef-badge" data-i18n="c6Chef">ספיישל המוסד</span>
+          <h3 data-i18n="c6Title">סמאשבורגר</h3>
+          <p data-i18n="c6Desc">קציצת סמאש כפולה שנטחנת כל בוקר מנתחים מובחרים בלחמנייה רכה עם אורוגולה וצ׳דר.</p>
+          <span class="chef-price">₪59.00</span>
+        </div>
       </div>
     </div>
   </section>
@@ -283,11 +338,15 @@
     <div class="modal-box">
       <button class="modal-close" type="button" onclick="closeModal('menuModal')">✕</button>
       <h2 data-i18n="menuTitle">תפריט HAMOSAD</h2>
-      <div class="menu-item"><div><h4 data-i18n="m1Title">קלאסיק המוסד 200g</h4><p data-i18n="m1Desc">איולי הבית, ירקות טריים, חמוצי הבית</p></div><span class="menu-price">₪58</span></div>
-      <div class="menu-item"><div><h4 data-i18n="m2Title">דאבל סמאש צ׳דר</h4><p data-i18n="m2Desc">שתי קציצות סמאש, צ׳דר כפול, ריבת בצל</p></div><span class="menu-price">₪64</span></div>
-      <div class="menu-item"><div><h4 data-i18n="m3Title">בורגר רוזה פטריות</h4><p data-i18n="m3Desc">רוטב רוזה פטריות עשיר ופרמזן</p></div><span class="menu-price">₪68</span></div>
-      <div class="menu-item"><div><h4 data-i18n="m4Title">צ׳יפס קלאסי</h4><p data-i18n="m4Desc">קריספי וזהוב, מוגש עם רטבי הבית</p></div><span class="menu-price">₪22</span></div>
-      <div class="menu-item"><div><h4 data-i18n="m5Title">טבעות בצל</h4><p data-i18n="m5Desc">בבלילה פריכה</p></div><span class="menu-price">₪26</span></div>
+      <div class="menu-item"><div><h4 data-i18n="m1Title">המבורגר</h4><p data-i18n="m1Desc">קציצת בקר עסיסית בלחמנייה רכה עם רוטב איולי הבית</p></div><span class="menu-price">₪49</span></div>
+      <div class="menu-item"><div><h4 data-i18n="m2Title">צ׳יזבורגר המוסד</h4><p data-i18n="m2Desc">קציצת בקר עסיסית עם איולי הבית, ארוגולה וצ׳דר</p></div><span class="menu-price">₪57</span></div>
+      <div class="menu-item"><div><h4 data-i18n="m3Title">המבורגר האיטלקי</h4><p data-i18n="m3Desc">קציצת בקר 200 גר׳ עם מיונז, אורוגולה וריבת בצל</p></div><span class="menu-price">₪60</span></div>
+      <div class="menu-item"><div><h4 data-i18n="m4Title">ארץ הפלאות (שף יפתח קורן)</h4><p data-i18n="m4Desc">קציצת בקר עסיסית שנטחנת כל בוקר מנתחים מובחרים</p></div><span class="menu-price">₪62</span></div>
+      <div class="menu-item"><div><h4 data-i18n="m5Title">אל צ׳אפו (שף עילי בקר)</h4><p data-i18n="m5Desc">קציצת בקר עסיסית בנגיעה פיקנטית</p></div><span class="menu-price">₪62</span></div>
+      <div class="menu-item"><div><h4 data-i18n="m6Title">המבורגר של יושע (שף דן יושע)</h4><p data-i18n="m6Desc">קציצת בקר עסיסית שנטחנת כל בוקר</p></div><span class="menu-price">₪60</span></div>
+      <div class="menu-item"><div><h4 data-i18n="m7Title">המבורגר טראמפ (שף דן יושע)</h4><p data-i18n="m7Desc">קציצת בקר עסיסית עם טבעת בצל קריספית</p></div><span class="menu-price">₪62</span></div>
+      <div class="menu-item"><div><h4 data-i18n="m8Title">סמאשבורגר כפול</h4><p data-i18n="m8Desc">קציצת סמאש כפולה בלחמנייה רכה עם אורוגולה</p></div><span class="menu-price">₪59</span></div>
+      <div class="menu-item"><div><h4 data-i18n="m9Title">צ׳יזבורגר טבעוני</h4><p data-i18n="m9Desc">קציצת ביונד מיט עם גבינת צ׳דר טבעונית וירקות טריים</p></div><span class="menu-price">₪59</span></div>
     </div>
   </div>
 
@@ -359,85 +418,101 @@
         dir: 'rtl', label: 'עב', addr: 'אבן גבירול 67, תל אביב', accBtn: 'נגישות',
         accMenuTitle: 'תפריט נגישות', accInc: 'הגדל טקסט +', accDec: 'הקטן טקסט -', accContrast: 'ניגודיות גבוהה', accLinks: 'הדגשת קישורים', accFont: 'גופן קריא', accPause: 'עצור אנימציות', accReset: 'איפוס הגדרות', accStmtLink: 'הצהרת נגישות (ת״י 5568)',
         accStmtTitle: 'הצהרת נגישות', accStmtBody: 'אתר זה הונגש בהתאם לתקן הישראלי ת״י 5568 ברמה AA. לפניות בנושא נגישות: אבן גבירול 67, תל אביב.',
-        heroTagline: 'בשר מובחר, לחמניית בריוש טרייה ורטבי שף שמיוצרים כל בוקר במקום — חוויית המבורגר קלאסית בלב תל אביב.',
+        heroTagline: 'בשר מובחר שנטחן כל בוקר במקום, לחמניית בריוש טרייה ושיתופי פעולה עם השפים המובילים.',
         orderBtn: 'להזמנת משלוחים', menuBtn: 'לצפייה בתפריט',
-        storyTitle: 'הסיפור שלנו', storyText: 'המוסד נולד מאהבה פשוטה להמבורגר אמיתי, כזה שלא מתפשר על איכות הבשר, על הטריות של הלחמנייה או על הקראנץ׳ של הצ׳יפס. אנחנו מאמינים בדיוק, בחום ובחוויית שירות שמרגישה כמו בית.',
-        chefsTitle: 'המיוחדים של השף', chefsLead: 'שישה המבורגרי חתימה שנבנו בקפידה במטבח של המוסד.',
-        c1Title: 'קלאסיק המוסד', c1Desc: 'קציצת 200 גרם, איולי הבית, חסה פריכה, עגבנייה, בצל סגול ומלפפון חמוץ ביתי.',
-        c2Title: 'דאבל סמאש צ׳דר', c2Desc: 'שתי קציצות סמאש צרובות, צ׳דר כפול, ריבת בצל וחרדל דבש בלחמניית בריוש.',
-        c3Title: 'קונפי שום וצ׳ילי', c3Desc: 'קציצה עסיסית בציפוי קונפי שום וצ׳ילי עדין, ארוגולה ואיולי מעושן.',
-        c4Title: 'פסטו עירית', c4Desc: 'נגיעות פסטו עירית רענן, גבינת עזים מותכת ובצל מקורמל.',
-        c5Title: 'רוזה פטריות', c5Desc: 'רוטב רוזה פטריות קרמי ועשיר מעל קציצה צלויה על הגריל ופרמזן.',
-        c6Title: 'איולי וויסקי', c6Desc: 'איולי וויסקי מעושן, בצל קריספי וחמוצי הבית בלחמנייה קלויה.',
+        storyTitle: 'הסיפור שלנו', storyText: 'המוסד נולד מאהבה פשוטה להמבורגר אמיתי — קציצות בקר עסיסיות שנטחנות כל בוקר מנתחים מובחרים, לצד מנות דגל שנולדו בשיתוף פעולה עם שפים אורחים.',
+        chefsTitle: 'המבורגר שף ושיתופי פעולה', chefsLead: 'מנות החתימה שנוצרו במטבח של המוסד יחד עם השפים שלנו.',
+        c1Chef: 'שף יפתח קורן', c1Title: 'ארץ הפלאות', c1Desc: 'קציצת בקר עסיסית שנטחנת כל בוקר מנתחים מובחרים, עם הטוויסט הייחודי של שף יפתח קורן.',
+        c2Chef: 'שף דן יושע', c2Title: 'המבורגר של יושע', c2Desc: 'קציצת בקר עסיסית שנטחנת כל בוקר מנתחים מובחרים, בחתימת הטעמים של שף דן יושע.',
+        c3Chef: 'שף דן יושע', c3Title: 'המבורגר טראמפ', c3Desc: 'קציצת בקר עסיסית שנטחנת כל בוקר מנתחים מובחרים, טבעת בצל קריספית וטאץ׳ של שף דן יושע.',
+        c4Chef: 'שף עילי בקר', c4Title: 'אל צ׳אפו', c4Desc: 'קציצת בקר עסיסית שנטחנת כל בוקר מנתחים מובחרים, בנגיעה פיקנטית של שף עילי בקר.',
+        c5Chef: 'שף אביב סולימני', c5Title: 'צ׳יקן אמריקה', c5Desc: 'צ׳יקן קריספי אמריקאי בציפוי תערובת קורנפלקס מיוחדת מבית שף אביב סולימני.',
+        c6Chef: 'ספיישל המוסד', c6Title: 'סמאשבורגר', c6Desc: 'קציצת סמאש כפולה שנטחנת כל בוקר מנתחים מובחרים בלחמנייה רכה עם אורוגולה וצ׳דר.',
         fabMenu: 'תפריט', menuTitle: 'תפריט HAMOSAD',
-        m1Title: 'קלאסיק המוסד 200g', m1Desc: 'איולי הבית, ירקות טריים, חמוצי הבית',
-        m2Title: 'דאבל סמאש צ׳דר', m2Desc: 'שתי קציצות סמאש, צ׳דר כפול, ריבת בצל',
-        m3Title: 'בורגר רוזה פטריות', m3Desc: 'רוטב רוזה פטריות עשיר ופרמזן',
-        m4Title: 'צ׳יפס קלאסי', m4Desc: 'קריספי וזהוב, מוגש עם רטבי הבית',
-        m5Title: 'טבעות בצל', m5Desc: 'בבלילה פריכה'
+        m1Title: 'המבורגר', m1Desc: 'קציצת בקר עסיסית בלחמנייה רכה עם רוטב איולי הבית',
+        m2Title: 'צ׳יזבורגר המוסד', m2Desc: 'קציצת בקר עסיסית עם איולי הבית, ארוגולה וצ׳דר',
+        m3Title: 'המבורגר האיטלקי', m3Desc: 'קציצת בקר 200 גר׳ עם מיונז, אורוגולה וריבת בצל',
+        m4Title: 'ארץ הפלאות (שף יפתח קורן)', m4Desc: 'קציצת בקר עסיסית שנטחנת כל בוקר מנתחים מובחרים',
+        m5Title: 'אל צ׳אפו (שף עילי בקר)', m5Desc: 'קציצת בקר עסיסית בנגיעה פיקנטית',
+        m6Title: 'המבורגר של יושע (שף דן יושע)', m6Desc: 'קציצת בקר עסיסית שנטחנת כל בוקר',
+        m7Title: 'המבורגר טראמפ (שף דן יושע)', m7Desc: 'קציצת בקר עסיסית עם טבעת בצל קריספית',
+        m8Title: 'סמאשבורגר כפול', m8Desc: 'קציצת סמאש כפולה בלחמנייה רכה עם אורוגולה',
+        m9Title: 'צ׳יזבורגר טבעוני', m9Desc: 'קציצת ביונד מיט עם גבינת צ׳דר טבעונית וירקות טריים'
       },
       en: {
         dir: 'ltr', label: 'EN', addr: '67 Ibn Gabirol St, Tel Aviv', accBtn: 'Access',
         accMenuTitle: 'Accessibility', accInc: 'Increase Text +', accDec: 'Decrease Text -', accContrast: 'High Contrast', accLinks: 'Highlight Links', accFont: 'Readable Font', accPause: 'Pause Animations', accReset: 'Reset Settings', accStmtLink: 'Accessibility Statement',
         accStmtTitle: 'Accessibility Statement', accStmtBody: 'This site complies with Israeli Standard 5568 AA. For inquiries: 67 Ibn Gabirol St, Tel Aviv.',
-        heroTagline: 'Prime beef, fresh brioche buns, and house-made chef sauces crafted daily in the heart of Tel Aviv.',
+        heroTagline: 'Prime beef ground fresh every morning, soft brioche buns, and collaborations with leading chefs.',
         orderBtn: 'Order Delivery', menuBtn: 'View Menu',
-        storyTitle: 'Our Story', storyText: 'HAMOSAD was born from a simple love for an honest burger—never compromising on quality beef, fresh buns, or crispy fries.',
-        chefsTitle: 'Chef Specials', chefsLead: 'Six signature burgers crafted carefully in our kitchen.',
-        c1Title: 'Classic HAMOSAD', c1Desc: '200g beef patty, house aioli, crisp lettuce, tomato, red onion, and house pickles.',
-        c2Title: 'Double Smash Cheddar', c2Desc: 'Two seared smash patties, double cheddar, onion jam, and honey mustard on brioche.',
-        c3Title: 'Garlic & Chili Confit', c3Desc: 'Juicy patty topped with mild garlic-chili confit, arugula, and smoked aioli.',
-        c4Title: 'Chive Pesto', c4Desc: 'Fresh chive pesto, melted goat cheese, and caramelized onions.',
-        c5Title: 'Mushroom Rose', c5Desc: 'Rich creamy mushroom rose sauce over a grilled patty with parmesan.',
-        c6Title: 'Whiskey Aioli', c6Desc: 'Smoked whiskey aioli, crispy onions, and house pickles on a toasted bun.',
+        storyTitle: 'Our Story', storyText: 'HAMOSAD was born from a simple love for an honest burger—freshly ground prime beef alongside signature dishes created in collaboration with guest chefs.',
+        chefsTitle: 'Chef Burgers & Collaborations', chefsLead: 'Signature burgers crafted in the HAMOSAD kitchen together with our chefs.',
+        c1Chef: 'Chef Yiftah Koren', c1Title: 'Wonderland', c1Desc: 'Juicy beef patty ground fresh every morning with Chef Yiftah Koren’s signature twist.',
+        c2Chef: 'Chef Dan Yosha', c2Title: 'Yosha’s Burger', c2Desc: 'Juicy beef patty ground fresh every morning in Chef Dan Yosha’s signature style.',
+        c3Chef: 'Chef Dan Yosha', c3Title: 'Trump Burger', c3Desc: 'Juicy beef patty ground fresh every morning topped with a crispy onion ring by Chef Dan Yosha.',
+        c4Chef: 'Chef Ilay Becker', c4Title: 'El Chapo', c4Desc: 'Juicy beef patty ground fresh every morning with Chef Ilay Becker’s spicy touch.',
+        c5Chef: 'Chef Aviv Solimani', c5Title: 'Chicken America', c5Desc: 'American crispy chicken coated in a special cornflakes blend by Chef Aviv Solimani.',
+        c6Chef: 'HAMOSAD Special', c6Title: 'Smashburger', c6Desc: 'Double smash patty ground fresh every morning in a soft bun with arugula and cheddar.',
         fabMenu: 'Menu', menuTitle: 'HAMOSAD Menu',
-        m1Title: 'Classic HAMOSAD 200g', m1Desc: 'House aioli, fresh veggies, house pickles',
-        m2Title: 'Double Smash Cheddar', m2Desc: 'Two smash patties, double cheddar, onion jam',
-        m3Title: 'Mushroom Rose Burger', m3Desc: 'Rich mushroom rose sauce and parmesan',
-        m4Title: 'Classic Fries', m4Desc: 'Golden and crispy, served with house sauces',
-        m5Title: 'Onion Rings', m5Desc: 'In a crispy batter'
+        m1Title: 'Hamburger', m1Desc: 'Juicy beef patty in a soft bun with house aioli',
+        m2Title: 'HAMOSAD Cheeseburger', m2Desc: 'Juicy beef patty with house aioli, arugula & cheddar',
+        m3Title: 'Italian Burger', m3Desc: '200g beef patty with mayo, arugula & onion jam',
+        m4Title: 'Wonderland (Chef Yiftah Koren)', m4Desc: 'Juicy beef patty ground fresh every morning',
+        m5Title: 'El Chapo (Chef Ilay Becker)', m5Desc: 'Juicy beef patty with a spicy kick',
+        m6Title: 'Yosha’s Burger (Chef Dan Yosha)', m6Desc: 'Juicy beef patty ground fresh every morning',
+        m7Title: 'Trump Burger (Chef Dan Yosha)', m7Desc: 'Juicy beef patty with a crispy onion ring',
+        m8Title: 'Double Smashburger', m8Desc: 'Double smash patty in a soft bun with arugula',
+        m9Title: 'Vegan Cheeseburger', m9Desc: 'Beyond Meat patty with vegan cheddar & fresh veggies'
       },
       fr: {
         dir: 'ltr', label: 'FR', addr: '67 rue Ibn Gabirol, Tel Aviv', accBtn: 'Accès',
         accMenuTitle: 'Accessibilité', accInc: 'Agrandir +', accDec: 'Réduire -', accContrast: 'Contraste élevé', accLinks: 'Surligner liens', accFont: 'Police lisible', accPause: 'Arrêter anim.', accReset: 'Réinitialiser', accStmtLink: 'Déclaration d’accessibilité',
         accStmtTitle: 'Déclaration d’accessibilité', accStmtBody: 'Ce site respecte la norme israélienne 5568 AA. Contact : 67 rue Ibn Gabirol, Tel Aviv.',
-        heroTagline: 'Bœuf d’exception, brioche fraîche et sauces du chef préparées chaque matin au cœur de Tel Aviv.',
+        heroTagline: 'Bœuf d’exception haché chaque matin, brioche fraîche et collaborations avec des chefs.',
         orderBtn: 'Commander', menuBtn: 'Voir le Menu',
-        storyTitle: 'Notre Histoire', storyText: 'HAMOSAD est né de l’amour simple du vrai burger, sans compromis sur la qualité.',
-        chefsTitle: 'Spécialités du Chef', chefsLead: 'Six burgers signatures imaginés dans notre cuisine.',
-        c1Title: 'Classic HAMOSAD', c1Desc: 'Steak 200g, aïoli maison, salade croquante, tomate, oignon rouge et pickles.',
-        c2Title: 'Double Smash Cheddar', c2Desc: 'Deux steaks smash, double cheddar, confit d’oignon et moutarde au miel.',
-        c3Title: 'Confit Ail & Piment', c3Desc: 'Steak juteux au confit d’ail et piment doux, roquette et aïoli fumé.',
-        c4Title: 'Pesto Ciboulette', c4Desc: 'Pesto de ciboulette fraîche, fromage de chèvre fondu et oignons caramélisés.',
-        c5Title: 'Rosé aux Champignons', c5Desc: 'Sauce rosée crémeuse aux champignons sur un steak grillé et parmesan.',
-        c6Title: 'Aïoli Whisky', c6Desc: 'Aïoli au whisky fumé, oignons croustillants et pickles maison.',
+        storyTitle: 'Notre Histoire', storyText: 'HAMOSAD est né de l’amour du vrai burger et des créations imaginées avec des chefs invités.',
+        chefsTitle: 'Burgers de Chefs & Collabs', chefsLead: 'Nos créations signatures élaborées avec nos chefs.',
+        c1Chef: 'Chef Yiftah Koren', c1Title: 'Wonderland', c1Desc: 'Steak haché chaque matin avec la touche unique du chef Yiftah Koren.',
+        c2Chef: 'Chef Dan Yosha', c2Title: 'Burger de Yosha', c2Desc: 'Steak haché chaque matin signé par le chef Dan Yosha.',
+        c3Chef: 'Chef Dan Yosha', c3Title: 'Trump Burger', c3Desc: 'Steak haché chaque matin et rondelle d’oignon croustillante par le chef Dan Yosha.',
+        c4Chef: 'Chef Ilay Becker', c4Title: 'El Chapo', c4Desc: 'Steak haché chaque matin avec la touche épicée du chef Ilay Becker.',
+        c5Chef: 'Chef Aviv Solimani', c5Title: 'Chicken America', c5Desc: 'Poulet croustillant pané aux cornflakes par le chef Aviv Solimani.',
+        c6Chef: 'Spécial HAMOSAD', c6Title: 'Smashburger', c6Desc: 'Double smash steak dans un pain moelleux avec roquette et cheddar.',
         fabMenu: 'Menu', menuTitle: 'Menu HAMOSAD',
-        m1Title: 'Classic HAMOSAD 200g', m1Desc: 'Aïoli maison, légumes frais, pickles',
-        m2Title: 'Double Smash Cheddar', m2Desc: 'Deux steaks smash, double cheddar, confit d’oignon',
-        m3Title: 'Burger Rosé Champignons', m3Desc: 'Sauce rosée aux champignons et parmesan',
-        m4Title: 'Frites Classiques', m4Desc: 'Dorées et croustillantes, sauces maison',
-        m5Title: 'Rondelles d’Oignon', m5Desc: 'En pâte croustillante'
+        m1Title: 'Hamburger', m1Desc: 'Steak juteux, pain moelleux et aïoli maison',
+        m2Title: 'Cheeseburger HAMOSAD', m2Desc: 'Steak juteux, aïoli maison, roquette et cheddar',
+        m3Title: 'Burger Italien', m3Desc: 'Steak 200g, mayo, roquette et confit d’oignon',
+        m4Title: 'Wonderland (Chef Yiftah Koren)', m4Desc: 'Steak haché chaque matin',
+        m5Title: 'El Chapo (Chef Ilay Becker)', m5Desc: 'Steak juteux épicé',
+        m6Title: 'Burger de Yosha (Chef Dan Yosha)', m6Desc: 'Steak haché chaque matin',
+        m7Title: 'Trump Burger (Chef Dan Yosha)', m7Desc: 'Steak juteux et rondelle d’oignon',
+        m8Title: 'Double Smashburger', m8Desc: 'Double smash steak et roquette',
+        m9Title: 'Cheeseburger Végan', m9Desc: 'Steak Beyond Meat et cheddar végan'
       },
       ar: {
         dir: 'rtl', label: 'ع', addr: 'ابن غبيرول 67، تل أبيب', accBtn: 'إتاحة',
         accMenuTitle: 'قائمة الإتاحة', accInc: 'تكبير النص +', accDec: 'تصغير النص -', accContrast: 'تباين عالٍ', accLinks: 'إبراز الروابط', accFont: 'خط واضح', accPause: 'إيقاف الحركة', accReset: 'إعادة ضبط', accStmtLink: 'بيان الإتاحة',
         accStmtTitle: 'بيان الإتاحة', accStmtBody: 'هذا الموقع متاح وفق المعيار الإسرائيلي 5568 AA. للاستفسار: ابن غبيرول 67، تل أبيب.',
-        heroTagline: 'لحم فاخر، خبز بريوش طازج وصلصات شيف محضّرة يومياً في قلب تل أبيب.',
+        heroTagline: 'لحم فاخر يُفرم يومياً، خبز بريوش طازج وتعاون مع أبرز الطهاة.',
         orderBtn: 'للطلب والتوصيل', menuBtn: 'عرض القائمة',
-        storyTitle: 'قصتنا', storyText: 'وُلد هاموساد من حب بسيط للبرغر الحقيقي دون أي تنازل عن جودة اللحم والطزاجة.',
-        chefsTitle: 'أطباق الشيف المميزة', chefsLead: 'ستة أنواع برغر مميزة محضرة بعناية في مطبخنا.',
-        c1Title: 'كلاسيك هاموساد', c1Desc: 'قطعة لحم 200 غرام، أيولي البيت، خس مقرمش، طماطم، بصل أحمر ومخللات.',
-        c2Title: 'دبل سماش شيدر', c2Desc: 'قطعتا سماش مشويتان، شيدر مزدوج، مربى بصل وخردل بالعسل.',
-        c3Title: 'كونفي ثوم وفلفل حار', c3Desc: 'قطعة لحم عصارية مع كونفي الثوم والفلفل، جرجير وأيولي مدخن.',
-        c4Title: 'بيستو الثوم المعمر', c4Desc: 'بيستو طازج، جبن ماعز ذائب وبصل مكرمل.',
-        c5Title: 'روزيه بالفطر', c5Desc: 'صلصة روزيه كريمية بالفطر فوق قطعة مشوية وجبن بارميزان.',
-        c6Title: 'أيولي الويسكي', c6Desc: 'أيولي ويسكي مدخن، بصل مقرمش ومخللات البيت.',
+        storyTitle: 'قصتنا', storyText: 'وُلد هاموساد من حب بسيط للبرغر الحقيقي وأطباق مميزة بالتعاون مع طهاة ضيوف.',
+        chefsTitle: 'برغر الشيف والتعاونات', chefsLead: 'أطباقنا المميزة التي تم ابتكارها بالتعاون مع طهاتنا.',
+        c1Chef: 'الشيف يفتاح كورين', c1Title: 'أرض العجائب', c1Desc: 'قطعة لحم عصارية تُفرم يومياً بلمسة الشيف يفتاح كورين.',
+        c2Chef: 'الشيف دان يوشع', c2Title: 'برغر يوشع', c2Desc: 'قطعة لحم عصارية تُفرم يومياً بتوقيع الشيف دان يوشع.',
+        c3Chef: 'الشيف دان يوشع', c3Title: 'برغر ترامب', c3Desc: 'قطعة لحم عصارية مع حلقة بصل مقرمشة بلمسة الشيف دان يوشع.',
+        c4Chef: 'الشيف عيلي بيكر', c4Title: 'إل تشابو', c4Desc: 'قطعة لحم عصارية بلمسة حارة من الشيف عيلي بيكر.',
+        c5Chef: 'الشيف أفيف سوليماني', c5Title: 'تشيكن أمريكا', c5Desc: 'دجاج مقرمش أمريكي بخلطة كورن فليكس خاصة من الشيف أفيف سوليماني.',
+        c6Chef: 'سبشال هاموساد', c6Title: 'سماش برغر', c6Desc: 'قطعة سماش مزدوجة في خبز طري مع جرجير وشيدر.',
         fabMenu: 'القائمة', menuTitle: 'قائمة HAMOSAD',
-        m1Title: 'كلاسيك هاموساد 200g', m1Desc: 'أيولي البيت، خضار طازجة، مخللات',
-        m2Title: 'دبل سماش شيدر', m2Desc: 'قطعتا سماش، شيدر مزدوج، مربى بصل',
-        m3Title: 'برغر روزيه بالفطر', m3Desc: 'صلصة روزيه بالفطر وبارميزان',
-        m4Title: 'بطاطا كلاسيك', m4Desc: 'مقرمشة وذهبية مع صلصات البيت',
-        m5Title: 'حلقات بصل', m5Desc: 'بعجينة مقرمشة'
+        m1Title: 'هامبرغر', m1Desc: 'قطعة لحم عصارية مع أيولي البيت',
+        m2Title: 'تشيز برغر هاموساد', m2Desc: 'قطعة لحم مع أيولي البيت وجرجير وشيدر',
+        m3Title: 'البرغر الإيطالي', m3Desc: 'قطعة لحم 200غ مع مايونيز وجرجير ومربى بصل',
+        m4Title: 'أرض العجائب (الشيف يفتاح كورين)', m4Desc: 'قطعة لحم عصارية تُفرم يومياً',
+        m5Title: 'إل تشابو (الشيف عيلي بيكر)', m5Desc: 'قطعة لحم عصارية بلمسة حارة',
+        m6Title: 'برغر يوشع (الشيف دان يوشع)', m6Desc: 'قطعة لحم عصارية تُفرم يومياً',
+        m7Title: 'برغر ترامب (الشيف دان يوشع)', m7Desc: 'قطعة لحم عصارية مع حلقة بصل مقرمشة',
+        m8Title: 'سماش برغر مزدوج', m8Desc: 'قطعة سماش مزدوجة مع جرجير',
+        m9Title: 'تشيز برغر نباتي', m9Desc: 'قطعة بيوند ميت مع جبن شيدر نباتي وخضار طازجة'
       }
     };
     function toggleLangMenu() { document.getElementById('langMenu').classList.toggle('open'); }
