@@ -184,17 +184,17 @@
   </header>
 
   <div class="acc-panel" id="accPanel" role="dialog" aria-label="הגדרות נגישות">
-    <h3><span>תפריט נגישות</span><button type="button" id="btnAccClose" style="background:none;border:none;font-size:1.1rem;cursor:pointer;">✕</button></h3>
+    <h3><span data-i18n="accMenuTitle">תפריט נגישות</span><button type="button" id="btnAccClose" style="background:none;border:none;font-size:1.1rem;cursor:pointer;">✕</button></h3>
     <div class="acc-grid">
-      <button class="acc-btn" type="button" onclick="changeFontSize(1)">הגדל טקסט +</button>
-      <button class="acc-btn" type="button" onclick="changeFontSize(-1)">הקטן טקסט -</button>
-      <button class="acc-btn" type="button" onclick="toggleAccClass('acc-high-contrast')">ניגודיות גבוהה</button>
-      <button class="acc-btn" type="button" onclick="toggleAccClass('acc-highlight-links')">הדגשת קישורים</button>
-      <button class="acc-btn" type="button" onclick="toggleAccClass('acc-readable-font')">גופן קריא</button>
-      <button class="acc-btn" type="button" onclick="toggleAccClass('acc-pause-anim')">עצור אנימציות</button>
-      <button class="acc-btn acc-btn-full" type="button" onclick="resetAcc()">איפוס הגדרות</button>
+      <button class="acc-btn" type="button" onclick="changeFontSize(1)" data-i18n="accInc">הגדל טקסט +</button>
+      <button class="acc-btn" type="button" onclick="changeFontSize(-1)" data-i18n="accDec">הקטן טקסט -</button>
+      <button class="acc-btn" type="button" onclick="toggleAccClass('acc-high-contrast')" data-i18n="accContrast">ניגודיות גבוהה</button>
+      <button class="acc-btn" type="button" onclick="toggleAccClass('acc-highlight-links')" data-i18n="accLinks">הדגשת קישורים</button>
+      <button class="acc-btn" type="button" onclick="toggleAccClass('acc-readable-font')" data-i18n="accFont">גופן קריא</button>
+      <button class="acc-btn" type="button" onclick="toggleAccClass('acc-pause-anim')" data-i18n="accPause">עצור אנימציות</button>
+      <button class="acc-btn acc-btn-full" type="button" onclick="resetAcc()" data-i18n="accReset">איפוס הגדרות</button>
     </div>
-    <button class="acc-statement-link" type="button" onclick="openModal('accStatementModal')">הצהרת נגישות (ת״י 5568)</button>
+    <button class="acc-statement-link" type="button" onclick="openModal('accStatementModal')" data-i18n="accStmtLink">הצהרת נגישות (ת״י 5568)</button>
   </div>
 
   <main id="top" class="hero">
@@ -204,7 +204,7 @@
       <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1600&q=80');"></div>
     </div>
     <div class="hero-content">
-      <h1 class="hero-logo" onclick="runBites()" title="לחץ להפעלת האנימציה שוב">HAM<span id="biteO">O</span>SAD</h1>
+      <h1 class="hero-logo" onclick="runBites()" title="HAMOSAD">HAM<span id="biteO">O</span>SAD</h1>
       <div class="hero-sub">burger by chef</div>
       <p class="hero-tagline" data-i18n="heroTagline">בשר מובחר, לחמניית בריוש טרייה ורטבי שף שמיוצרים כל בוקר במקום — חוויית המבורגר קלאסית בלב תל אביב.</p>
       <div class="cta-row">
@@ -217,7 +217,7 @@
   <section id="story">
     <h2 class="section-title" data-i18n="storyTitle">הסיפור שלנו</h2>
     <p class="section-lead" data-i18n="storyText">המוסד נולד מאהבה פשוטה להמבורגר אמיתי, כזה שלא מתפשר על איכות הבשר, על הטריות של הלחמנייה או על הקראנץ׳ של הצ׳יפס. אנחנו מאמינים בדיוק, בחום ובחוויית שירות שמרגישה כמו בית.</p>
-    <img class="story-banner" src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=1200&q=80" alt="המבורגר טרי של המוסד" />
+    <img class="story-banner" src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=1200&q=80" alt="HAMOSAD Burger" />
   </section>
 
   <section id="chefs">
@@ -225,28 +225,28 @@
     <p class="section-lead" data-i18n="chefsLead">שישה המבורגרי חתימה שנבנו בקפידה במטבח של המוסד.</p>
     <div class="chefs-grid">
       <div class="chef-card">
-        <img class="chef-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="קלאסיק המוסד" />
-        <div class="chef-body"><h3>קלאסיק המוסד</h3><p>קציצת 200 גרם, איולי הבית, חסה פריכה, עגבנייה, בצל סגול ומלפפון חמוץ ביתי.</p></div>
+        <img class="chef-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Classic" />
+        <div class="chef-body"><h3 data-i18n="c1Title">קלאסיק המוסד</h3><p data-i18n="c1Desc">קציצת 200 גרם, איולי הבית, חסה פריכה, עגבנייה, בצל סגול ומלפפון חמוץ ביתי.</p></div>
       </div>
       <div class="chef-card">
-        <img class="chef-img" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80" alt="דאבל סמאש צ׳דר" />
-        <div class="chef-body"><h3>דאבל סמאש צ׳דר</h3><p>שתי קציצות סמאש צרובות, צ׳דר כפול, ריבת בצל וחרדל דבש בלחמניית בריוש.</p></div>
+        <img class="chef-img" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80" alt="Smash Cheddar" />
+        <div class="chef-body"><h3 data-i18n="c2Title">דאבל סמאש צ׳דר</h3><p data-i18n="c2Desc">שתי קציצות סמאש צרובות, צ׳דר כפול, ריבת בצל וחרדל דבש בלחמניית בריוש.</p></div>
       </div>
       <div class="chef-card">
-        <img class="chef-img" src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=700&q=80" alt="קונפי שום וצ׳ילי" />
-        <div class="chef-body"><h3>קונפי שום וצ׳ילי</h3><p>קציצה עסיסית בציפוי קונפי שום וצ׳ילי עדין, ארוגולה ואיולי מעושן.</p></div>
+        <img class="chef-img" src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=700&q=80" alt="Garlic Chili Confit" />
+        <div class="chef-body"><h3 data-i18n="c3Title">קונפי שום וצ׳ילי</h3><p data-i18n="c3Desc">קציצה עסיסית בציפוי קונפי שום וצ׳ילי עדין, ארוגולה ואיולי מעושן.</p></div>
       </div>
       <div class="chef-card">
-        <img class="chef-img" src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=700&q=80" alt="פסטו עירית" />
-        <div class="chef-body"><h3>פסטו עירית</h3><p>נגיעות פסטו עירית רענן, גבינת עזים מותכת ובצל מקורמל.</p></div>
+        <img class="chef-img" src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=700&q=80" alt="Chive Pesto" />
+        <div class="chef-body"><h3 data-i18n="c4Title">פסטו עירית</h3><p data-i18n="c4Desc">נגיעות פסטו עירית רענן, גבינת עזים מותכת ובצל מקורמל.</p></div>
       </div>
       <div class="chef-card">
-        <img class="chef-img" src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=700&q=80" alt="רוזה פטריות" />
-        <div class="chef-body"><h3>רוזה פטריות</h3><p>רוטב רוזה פטריות קרמי ועשיר מעל קציצה צלויה על הגריל ופרמזן.</p></div>
+        <img class="chef-img" src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=700&q=80" alt="Mushroom Rose" />
+        <div class="chef-body"><h3 data-i18n="c5Title">רוזה פטריות</h3><p data-i18n="c5Desc">רוטב רוזה פטריות קרמי ועשיר מעל קציצה צלויה על הגריל ופרמזן.</p></div>
       </div>
       <div class="chef-card">
-        <img class="chef-img" src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=700&q=80" alt="איולי וויסקי" />
-        <div class="chef-body"><h3>איולי וויסקי</h3><p>איולי וויסקי מעושן, בצל קריספי וחמוצי הבית בלחמנייה קלויה.</p></div>
+        <img class="chef-img" src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=700&q=80" alt="Whiskey Aioli" />
+        <div class="chef-body"><h3 data-i18n="c6Title">איולי וויסקי</h3><p data-i18n="c6Desc">איולי וויסקי מעושן, בצל קריספי וחמוצי הבית בלחמנייה קלויה.</p></div>
       </div>
     </div>
   </section>
@@ -283,28 +283,28 @@
     <div class="modal-box">
       <button class="modal-close" type="button" onclick="closeModal('menuModal')">✕</button>
       <h2 data-i18n="menuTitle">תפריט HAMOSAD</h2>
-      <div class="menu-item"><div><h4>קלאסיק המוסד 200g</h4><p>איולי הבית, ירקות טריים, חמוצי הבית</p></div><span class="menu-price">₪58</span></div>
-      <div class="menu-item"><div><h4>דאבל סמאש צ׳דר</h4><p>שתי קציצות סמאש, צ׳דר כפול, ריבת בצל</p></div><span class="menu-price">₪64</span></div>
-      <div class="menu-item"><div><h4>בורגר רוזה פטריות</h4><p>רוטב רוזה פטריות עשיר ופרמזן</p></div><span class="menu-price">₪68</span></div>
-      <div class="menu-item"><div><h4>צ׳יפס קלאסי</h4><p>קריספי וזהוב, מוגש עם רטבי הבית</p></div><span class="menu-price">₪22</span></div>
-      <div class="menu-item"><div><h4>טבעות בצל</h4><p>בבלילה פריכה</p></div><span class="menu-price">₪26</span></div>
+      <div class="menu-item"><div><h4 data-i18n="m1Title">קלאסיק המוסד 200g</h4><p data-i18n="m1Desc">איולי הבית, ירקות טריים, חמוצי הבית</p></div><span class="menu-price">₪58</span></div>
+      <div class="menu-item"><div><h4 data-i18n="m2Title">דאבל סמאש צ׳דר</h4><p data-i18n="m2Desc">שתי קציצות סמאש, צ׳דר כפול, ריבת בצל</p></div><span class="menu-price">₪64</span></div>
+      <div class="menu-item"><div><h4 data-i18n="m3Title">בורגר רוזה פטריות</h4><p data-i18n="m3Desc">רוטב רוזה פטריות עשיר ופרמזן</p></div><span class="menu-price">₪68</span></div>
+      <div class="menu-item"><div><h4 data-i18n="m4Title">צ׳יפס קלאסי</h4><p data-i18n="m4Desc">קריספי וזהוב, מוגש עם רטבי הבית</p></div><span class="menu-price">₪22</span></div>
+      <div class="menu-item"><div><h4 data-i18n="m5Title">טבעות בצל</h4><p data-i18n="m5Desc">בבלילה פריכה</p></div><span class="menu-price">₪26</span></div>
     </div>
   </div>
 
   <div class="modal-overlay" id="accStatementModal" onclick="closeOnOverlay(event, 'accStatementModal')">
     <div class="modal-box">
       <button class="modal-close" type="button" onclick="closeModal('accStatementModal')">✕</button>
-      <h2>הצהרת נגישות</h2>
-      <p>אתר זה הונגש בהתאם לתקן הישראלי ת״י 5568 ברמה AA. לפניות בנושא נגישות: אבן גבירול 67, תל אביב.</p>
+      <h2 data-i18n="accStmtTitle">הצהרת נגישות</h2>
+      <p data-i18n="accStmtBody">אתר זה הונגש בהתאם לתקן הישראלי ת״י 5568 ברמה AA. לפניות בנושא נגישות: אבן גבירול 67, תל אביב.</p>
     </div>
   </div>
 
-  <div id="charChef" class="char-actor"><img src="assets/chars/chef.png" alt="השף עם הקפה" onerror="this.parentElement.style.display='none';" /></div>
-  <div id="charTeen" class="char-actor"><img src="assets/chars/teen.png" alt="מתבגר אוכל המבורגר" onerror="this.parentElement.style.display='none';" /></div>
+  <div id="charChef" class="char-actor"><img src="assets/chars/chef.png" alt="Chef" onerror="this.parentElement.style.display='none';" /></div>
+  <div id="charTeen" class="char-actor"><img src="assets/chars/teen.png" alt="Teen" onerror="this.parentElement.style.display='none';" /></div>
   <div id="charWorker" class="char-actor">
     <div class="worker-rope"></div>
-    <a class="worker-link" href="https://hamosad-2a4323c374.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="לחצו לקבלת 15% הנחה להזמנה ראשונה">
-      <img src="assets/chars/worker.png" alt="עובד עם שלט 15% הנחה וקוד QR" onerror="this.parentElement.parentElement.style.display='none';" />
+    <a class="worker-link" href="https://hamosad-2a4323c374.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="15% off first order">
+      <img src="assets/chars/worker.png" alt="15% off QR" onerror="this.parentElement.parentElement.style.display='none';" />
     </a>
   </div>
 
@@ -355,10 +355,90 @@
     function resetAcc() { fontScale = 16; document.documentElement.style.fontSize = '16px'; document.body.classList.remove('acc-high-contrast', 'acc-highlight-links', 'acc-readable-font', 'acc-pause-anim'); }
 
     const i18n = {
-      he: { dir: 'rtl', label: 'עב', addr: 'אבן גבירול 67, תל אביב', accBtn: 'נגישות', heroTagline: 'בשר מובחר, לחמניית בריוש טרייה ורטבי שף שמיוצרים כל בוקר במקום — חוויית המבורגר קלאסית בלב תל אביב.', orderBtn: 'להזמנת משלוחים', menuBtn: 'לצפייה בתפריט', storyTitle: 'הסיפור שלנו', storyText: 'המוסד נולד מאהבה פשוטה להמבורגר אמיתי, כזה שלא מתפשר על איכות הבשר, על הטריות של הלחמנייה או על הקראנץ׳ של הצ׳יפס.', chefsTitle: 'המיוחדים של השף', chefsLead: 'שישה המבורגרי חתימה שנבנו בקפידה במטבח של המוסד.', fabMenu: 'תפריט', menuTitle: 'תפריט HAMOSAD' },
-      en: { dir: 'ltr', label: 'EN', addr: '67 Ibn Gabirol St, Tel Aviv', accBtn: 'Access', heroTagline: 'Prime beef, fresh brioche buns, and house-made chef sauces crafted daily in the heart of Tel Aviv.', orderBtn: 'Order Delivery', menuBtn: 'View Menu', storyTitle: 'Our Story', storyText: 'HAMOSAD was born from a simple love for an honest burger.', chefsTitle: 'Chef Specials', chefsLead: 'Six signature burgers crafted carefully in our kitchen.', fabMenu: 'Menu', menuTitle: 'HAMOSAD Menu' },
-      fr: { dir: 'ltr', label: 'FR', addr: '67 rue Ibn Gabirol, Tel Aviv', accBtn: 'Accès', heroTagline: 'Bœuf d’exception, brioche fraîche et sauces du chef préparées chaque matin.', orderBtn: 'Commander', menuBtn: 'Voir le Menu', storyTitle: 'Notre Histoire', storyText: 'HAMOSAD est né de l’amour simple du vrai burger.', chefsTitle: 'Spécialités du Chef', chefsLead: 'Six burgers signatures.', fabMenu: 'Menu', menuTitle: 'Menu HAMOSAD' },
-      ar: { dir: 'rtl', label: 'ع', addr: 'ابن غبيرول 67، تل أبيب', accBtn: 'إتاحة', heroTagline: 'لحم فاخر، خبز بريوش طازج وصلصات شيف محضّرة يومياً.', orderBtn: 'للطلب والتوصيل', menuBtn: 'عرض القائمة', storyTitle: 'قصتنا', storyText: 'وُلد هاموساد من حب بسيط للبرغر الحقيقي.', chefsTitle: 'أطباق الشيف المميزة', chefsLead: 'ستة أنواع برغر مميزة.', fabMenu: 'القائمة', menuTitle: 'قائمة HAMOSAD' }
+      he: {
+        dir: 'rtl', label: 'עב', addr: 'אבן גבירול 67, תל אביב', accBtn: 'נגישות',
+        accMenuTitle: 'תפריט נגישות', accInc: 'הגדל טקסט +', accDec: 'הקטן טקסט -', accContrast: 'ניגודיות גבוהה', accLinks: 'הדגשת קישורים', accFont: 'גופן קריא', accPause: 'עצור אנימציות', accReset: 'איפוס הגדרות', accStmtLink: 'הצהרת נגישות (ת״י 5568)',
+        accStmtTitle: 'הצהרת נגישות', accStmtBody: 'אתר זה הונגש בהתאם לתקן הישראלי ת״י 5568 ברמה AA. לפניות בנושא נגישות: אבן גבירול 67, תל אביב.',
+        heroTagline: 'בשר מובחר, לחמניית בריוש טרייה ורטבי שף שמיוצרים כל בוקר במקום — חוויית המבורגר קלאסית בלב תל אביב.',
+        orderBtn: 'להזמנת משלוחים', menuBtn: 'לצפייה בתפריט',
+        storyTitle: 'הסיפור שלנו', storyText: 'המוסד נולד מאהבה פשוטה להמבורגר אמיתי, כזה שלא מתפשר על איכות הבשר, על הטריות של הלחמנייה או על הקראנץ׳ של הצ׳יפס. אנחנו מאמינים בדיוק, בחום ובחוויית שירות שמרגישה כמו בית.',
+        chefsTitle: 'המיוחדים של השף', chefsLead: 'שישה המבורגרי חתימה שנבנו בקפידה במטבח של המוסד.',
+        c1Title: 'קלאסיק המוסד', c1Desc: 'קציצת 200 גרם, איולי הבית, חסה פריכה, עגבנייה, בצל סגול ומלפפון חמוץ ביתי.',
+        c2Title: 'דאבל סמאש צ׳דר', c2Desc: 'שתי קציצות סמאש צרובות, צ׳דר כפול, ריבת בצל וחרדל דבש בלחמניית בריוש.',
+        c3Title: 'קונפי שום וצ׳ילי', c3Desc: 'קציצה עסיסית בציפוי קונפי שום וצ׳ילי עדין, ארוגולה ואיולי מעושן.',
+        c4Title: 'פסטו עירית', c4Desc: 'נגיעות פסטו עירית רענן, גבינת עזים מותכת ובצל מקורמל.',
+        c5Title: 'רוזה פטריות', c5Desc: 'רוטב רוזה פטריות קרמי ועשיר מעל קציצה צלויה על הגריל ופרמזן.',
+        c6Title: 'איולי וויסקי', c6Desc: 'איולי וויסקי מעושן, בצל קריספי וחמוצי הבית בלחמנייה קלויה.',
+        fabMenu: 'תפריט', menuTitle: 'תפריט HAMOSAD',
+        m1Title: 'קלאסיק המוסד 200g', m1Desc: 'איולי הבית, ירקות טריים, חמוצי הבית',
+        m2Title: 'דאבל סמאש צ׳דר', m2Desc: 'שתי קציצות סמאש, צ׳דר כפול, ריבת בצל',
+        m3Title: 'בורגר רוזה פטריות', m3Desc: 'רוטב רוזה פטריות עשיר ופרמזן',
+        m4Title: 'צ׳יפס קלאסי', m4Desc: 'קריספי וזהוב, מוגש עם רטבי הבית',
+        m5Title: 'טבעות בצל', m5Desc: 'בבלילה פריכה'
+      },
+      en: {
+        dir: 'ltr', label: 'EN', addr: '67 Ibn Gabirol St, Tel Aviv', accBtn: 'Access',
+        accMenuTitle: 'Accessibility', accInc: 'Increase Text +', accDec: 'Decrease Text -', accContrast: 'High Contrast', accLinks: 'Highlight Links', accFont: 'Readable Font', accPause: 'Pause Animations', accReset: 'Reset Settings', accStmtLink: 'Accessibility Statement',
+        accStmtTitle: 'Accessibility Statement', accStmtBody: 'This site complies with Israeli Standard 5568 AA. For inquiries: 67 Ibn Gabirol St, Tel Aviv.',
+        heroTagline: 'Prime beef, fresh brioche buns, and house-made chef sauces crafted daily in the heart of Tel Aviv.',
+        orderBtn: 'Order Delivery', menuBtn: 'View Menu',
+        storyTitle: 'Our Story', storyText: 'HAMOSAD was born from a simple love for an honest burger—never compromising on quality beef, fresh buns, or crispy fries.',
+        chefsTitle: 'Chef Specials', chefsLead: 'Six signature burgers crafted carefully in our kitchen.',
+        c1Title: 'Classic HAMOSAD', c1Desc: '200g beef patty, house aioli, crisp lettuce, tomato, red onion, and house pickles.',
+        c2Title: 'Double Smash Cheddar', c2Desc: 'Two seared smash patties, double cheddar, onion jam, and honey mustard on brioche.',
+        c3Title: 'Garlic & Chili Confit', c3Desc: 'Juicy patty topped with mild garlic-chili confit, arugula, and smoked aioli.',
+        c4Title: 'Chive Pesto', c4Desc: 'Fresh chive pesto, melted goat cheese, and caramelized onions.',
+        c5Title: 'Mushroom Rose', c5Desc: 'Rich creamy mushroom rose sauce over a grilled patty with parmesan.',
+        c6Title: 'Whiskey Aioli', c6Desc: 'Smoked whiskey aioli, crispy onions, and house pickles on a toasted bun.',
+        fabMenu: 'Menu', menuTitle: 'HAMOSAD Menu',
+        m1Title: 'Classic HAMOSAD 200g', m1Desc: 'House aioli, fresh veggies, house pickles',
+        m2Title: 'Double Smash Cheddar', m2Desc: 'Two smash patties, double cheddar, onion jam',
+        m3Title: 'Mushroom Rose Burger', m3Desc: 'Rich mushroom rose sauce and parmesan',
+        m4Title: 'Classic Fries', m4Desc: 'Golden and crispy, served with house sauces',
+        m5Title: 'Onion Rings', m5Desc: 'In a crispy batter'
+      },
+      fr: {
+        dir: 'ltr', label: 'FR', addr: '67 rue Ibn Gabirol, Tel Aviv', accBtn: 'Accès',
+        accMenuTitle: 'Accessibilité', accInc: 'Agrandir +', accDec: 'Réduire -', accContrast: 'Contraste élevé', accLinks: 'Surligner liens', accFont: 'Police lisible', accPause: 'Arrêter anim.', accReset: 'Réinitialiser', accStmtLink: 'Déclaration d’accessibilité',
+        accStmtTitle: 'Déclaration d’accessibilité', accStmtBody: 'Ce site respecte la norme israélienne 5568 AA. Contact : 67 rue Ibn Gabirol, Tel Aviv.',
+        heroTagline: 'Bœuf d’exception, brioche fraîche et sauces du chef préparées chaque matin au cœur de Tel Aviv.',
+        orderBtn: 'Commander', menuBtn: 'Voir le Menu',
+        storyTitle: 'Notre Histoire', storyText: 'HAMOSAD est né de l’amour simple du vrai burger, sans compromis sur la qualité.',
+        chefsTitle: 'Spécialités du Chef', chefsLead: 'Six burgers signatures imaginés dans notre cuisine.',
+        c1Title: 'Classic HAMOSAD', c1Desc: 'Steak 200g, aïoli maison, salade croquante, tomate, oignon rouge et pickles.',
+        c2Title: 'Double Smash Cheddar', c2Desc: 'Deux steaks smash, double cheddar, confit d’oignon et moutarde au miel.',
+        c3Title: 'Confit Ail & Piment', c3Desc: 'Steak juteux au confit d’ail et piment doux, roquette et aïoli fumé.',
+        c4Title: 'Pesto Ciboulette', c4Desc: 'Pesto de ciboulette fraîche, fromage de chèvre fondu et oignons caramélisés.',
+        c5Title: 'Rosé aux Champignons', c5Desc: 'Sauce rosée crémeuse aux champignons sur un steak grillé et parmesan.',
+        c6Title: 'Aïoli Whisky', c6Desc: 'Aïoli au whisky fumé, oignons croustillants et pickles maison.',
+        fabMenu: 'Menu', menuTitle: 'Menu HAMOSAD',
+        m1Title: 'Classic HAMOSAD 200g', m1Desc: 'Aïoli maison, légumes frais, pickles',
+        m2Title: 'Double Smash Cheddar', m2Desc: 'Deux steaks smash, double cheddar, confit d’oignon',
+        m3Title: 'Burger Rosé Champignons', m3Desc: 'Sauce rosée aux champignons et parmesan',
+        m4Title: 'Frites Classiques', m4Desc: 'Dorées et croustillantes, sauces maison',
+        m5Title: 'Rondelles d’Oignon', m5Desc: 'En pâte croustillante'
+      },
+      ar: {
+        dir: 'rtl', label: 'ع', addr: 'ابن غبيرول 67، تل أبيب', accBtn: 'إتاحة',
+        accMenuTitle: 'قائمة الإتاحة', accInc: 'تكبير النص +', accDec: 'تصغير النص -', accContrast: 'تباين عالٍ', accLinks: 'إبراز الروابط', accFont: 'خط واضح', accPause: 'إيقاف الحركة', accReset: 'إعادة ضبط', accStmtLink: 'بيان الإتاحة',
+        accStmtTitle: 'بيان الإتاحة', accStmtBody: 'هذا الموقع متاح وفق المعيار الإسرائيلي 5568 AA. للاستفسار: ابن غبيرول 67، تل أبيب.',
+        heroTagline: 'لحم فاخر، خبز بريوش طازج وصلصات شيف محضّرة يومياً في قلب تل أبيب.',
+        orderBtn: 'للطلب والتوصيل', menuBtn: 'عرض القائمة',
+        storyTitle: 'قصتنا', storyText: 'وُلد هاموساد من حب بسيط للبرغر الحقيقي دون أي تنازل عن جودة اللحم والطزاجة.',
+        chefsTitle: 'أطباق الشيف المميزة', chefsLead: 'ستة أنواع برغر مميزة محضرة بعناية في مطبخنا.',
+        c1Title: 'كلاسيك هاموساد', c1Desc: 'قطعة لحم 200 غرام، أيولي البيت، خس مقرمش، طماطم، بصل أحمر ومخللات.',
+        c2Title: 'دبل سماش شيدر', c2Desc: 'قطعتا سماش مشويتان، شيدر مزدوج، مربى بصل وخردل بالعسل.',
+        c3Title: 'كونفي ثوم وفلفل حار', c3Desc: 'قطعة لحم عصارية مع كونفي الثوم والفلفل، جرجير وأيولي مدخن.',
+        c4Title: 'بيستو الثوم المعمر', c4Desc: 'بيستو طازج، جبن ماعز ذائب وبصل مكرمل.',
+        c5Title: 'روزيه بالفطر', c5Desc: 'صلصة روزيه كريمية بالفطر فوق قطعة مشوية وجبن بارميزان.',
+        c6Title: 'أيولي الويسكي', c6Desc: 'أيولي ويسكي مدخن، بصل مقرمش ومخللات البيت.',
+        fabMenu: 'القائمة', menuTitle: 'قائمة HAMOSAD',
+        m1Title: 'كلاسيك هاموساد 200g', m1Desc: 'أيولي البيت، خضار طازجة، مخللات',
+        m2Title: 'دبل سماش شيدر', m2Desc: 'قطعتا سماش، شيدر مزدوج، مربى بصل',
+        m3Title: 'برغر روزيه بالفطر', m3Desc: 'صلصة روزيه بالفطر وبارميزان',
+        m4Title: 'بطاطا كلاسيك', m4Desc: 'مقرمشة وذهبية مع صلصات البيت',
+        m5Title: 'حلقات بصل', m5Desc: 'بعجينة مقرمشة'
+      }
     };
     function toggleLangMenu() { document.getElementById('langMenu').classList.toggle('open'); }
     function setLang(c) {
